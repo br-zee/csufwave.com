@@ -1,8 +1,8 @@
 # Official Website for WAVE at California State University Fullerton
 
-# [csufwave.com](csuf-wave-website.vercel.app)
+# ==[csufwave.com](csuf-wave-website.vercel.app)==
 
-# == create-svelte ==
+# create-svelte
 
 Everything you need to build a Svelte project, powered by [`create-svelte`](https://github.com/sveltejs/kit/tree/master/packages/create-svelte).
 
