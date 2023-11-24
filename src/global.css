@@ -1,0 +1,26 @@
+
+
+.box {   
+    display: flex;
+    justify-content: center; 
+    padding: 20px 0px;
+}
+
+.heading-text {
+    font-family: 'Arvo', sans-serif;
+    font-size: 22px;
+    color: rgba(0, 0, 0, 0.7);
+}
+.body-text {
+    font-family: 'Lato', sans-serif;
+    font-size: 19px;
+    color: rgba(0, 0, 0, 0.6)
+}
+
+a {
+    text-decoration: none;
+}
+
+a:visited {
+    color: inherit;
+}

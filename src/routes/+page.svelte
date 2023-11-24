@@ -1,2 +1,12 @@
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://kit.svelte.dev">kit.svelte.dev</a> to read the documentation</p>
+<script>
+    import '../global.css'
+    import Title from '$lib/title.svelte'
+    import Welcome from '$lib/welcome.svelte'
+    import CallToAction from '$lib/call-to-action.svelte';
+    import Events from '$lib/events.svelte';
+</script>
+
+<Title />
+<Welcome />
+<CallToAction />
+<Events />
