@@ -1,6 +1,6 @@
 # Official Website for WAVE at California State University Fullerton
 
-# [`csufwave.com`](csuf-wave-website.vercel.app)
+# [`csufwave.com`](https://csuf-wave-website.vercel.app/)
 
 # create-svelte
 
