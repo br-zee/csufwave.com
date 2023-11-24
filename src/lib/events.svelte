@@ -11,7 +11,7 @@
             <div class="text">
                 <h2 style="margin:5px;">Event</h2>
                 <div class="body-text">
-                    <p>🗺️ Where: </p>
+                    <p>🗺️ Where:: </p>
                     <p>🗓️ When: </p>
                     <p>📜 Theme: </p>
                     <p>🍽️ Aftersocial: </p>
