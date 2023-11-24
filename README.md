@@ -1,4 +1,4 @@
-##Official Website for WAVE at California State University Fullerton
+ # Official Website for WAVE at California State University Fullerton
 
 # create-svelte
 
