@@ -4,42 +4,104 @@
 
 <div class="box">
     <div class="welcome">
+        <span class="line-deco"></span>
+
         <div class="heading-text">
             <h2><b>Welcome to WAVE at CSU Fullerton!</b></h2>
         </div>  
         <div class="desc">
             <div class="paragraph body-text">
-                <p>hello</p>
+                <p>
+                    We are a service organization that is looking to <b>W</b>ork, <b>A</b>chieve, <b>V</b>olunteer, and <b>E</b>xcel <b>(W.A.V.E.)</b>! 
+                    We are dedicated as an organization to deliver the best service along with training students into leaders while dedicating themselves to philanthropic causes and forming fellowship with others. 
+                    Our goal is create a wave of change in our community!
+                </p>
             </div>
             <div class="img">
-                <img src="" alt="">
+                <img src="" alt="">image here
             </div> 
         </div>
+        <span class="line-deco"></span>
     </div>
 </div>
 
 <style>
+    .heading-text {
+        text-align: center;
+        font-size: 1.1rem;
+        padding: 0 20px;
+    }
     .welcome {
-        background: rgba(193, 158, 158, 0.5);;
-        width: 80%;
+        background: rgba(225 ,219, 205, 0.5);
+        width: 90%;
         display: flex;
         justify-content: center;
         align-items: center;
         flex-direction: column;
-        padding: 0 0 20px 0;
+        margin: 0 0 10px 0;
+        border-top: 3px solid rgba(225 ,219, 205, 0.6);
+        border-bottom: 3px solid rgba(225 ,219, 205, 0.6);
     }
     .desc {
+        gap: 1rem;
         display: flex;
-        gap: 3rem;
+        flex-direction: column-reverse;
     }
     .paragraph {
-        width: 20rem;
+        display: flex;
+        align-items: center;
         text-align: center;
-        background: rgba(193, 158, 158, 0.7);;
+        width: 18rem;
+        height: 20rem;
+        background: rgba(225 ,219, 205, 0.8);
+        padding: 0 10px;
     }
     .img {
-        width: 30rem;
+        width: 18rem;
         height: 20rem;
-        background: rgba(193, 158, 158, 0.7);
+        background: rgba(225 ,219, 205, 0.8);
+        padding: 0 10px;
     }
+    
+    /* Small Tablet */
+    @media screen and (min-width: 620px) {
+        .desc {
+            gap: 1.5rem;
+            flex-direction: row;
+        }
+        .paragraph {
+            width: 15rem;
+        }
+        .img {
+            width: 13rem;
+        }
+    }
+    /* Large Tablet and Laptop */
+    @media screen and (min-width: 960px) {
+        .heading-text {
+            font-size: 1.3rem;
+        }
+        .desc {
+            gap: 3rem;
+        }
+        .paragraph {
+            width: 20rem;
+        }
+        .img {
+            width: 25rem;
+        }
+    }
+    /* Desktop */
+    @media screen and (min-width: 1300px) {
+        .welcome {
+            width: 70%;
+        }
+        .paragraph {
+            width: 25rem;
+        }
+        .img {
+            width: 30rem;
+        }
+    }
+
 </style>

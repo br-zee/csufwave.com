@@ -1,5 +1,9 @@
 
-
+body {
+    margin: 0 5px;
+    border-left: solid rgba(141, 205, 207, 0.7) 10px;
+    border-right: solid rgba(141, 205, 207, 0.7) 10px;
+}
 .box {   
     display: flex;
     justify-content: center; 
@@ -14,13 +18,27 @@
 .body-text {
     font-family: 'Lato', sans-serif;
     font-size: 19px;
-    color: rgba(0, 0, 0, 0.6)
+    color: rgba(0, 0, 0, 0.55);
 }
 
 a {
     text-decoration: none;
 }
 
+.line-deco {
+    margin: 5px 0;
+    height: 7px;
+    width: 100%;
+    background-color: rgba(225 ,219, 205, 0.9);
+}
+
+
 a:visited {
+    color: inherit;
+}
+a:link {
+    color: inherit;
+}
+a:active {
     color: inherit;
 }
