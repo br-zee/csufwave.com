@@ -31,6 +31,9 @@
         font-size: 1.1rem;
         padding: 0 20px;
     }
+    .body-text {
+        font-size: 1rem;
+    }
     .welcome {
         background: rgba(225 ,219, 205, 0.5);
         width: 90%;
@@ -67,6 +70,9 @@
     
     /* Small Tablet */
     @media screen and (min-width: 620px) {
+        .body-text {
+            font-size: 1.1rem;
+        }
         .desc {
             gap: 1.5rem;
             flex-direction: row;
@@ -80,6 +86,9 @@
     }
     /* Large Tablet and Laptop */
     @media screen and (min-width: 960px) {
+        .body-text {
+            font-size: 1.2rem;
+        }
         .welcome {
             width: 95%;
         }
@@ -107,6 +116,9 @@
     }
     /* Desktop */
     @media screen and (min-width: 1300px) {
+        .body-text {
+            font-size: 1.4rem;
+        }
         .welcome {
             width: 70%;
         }
