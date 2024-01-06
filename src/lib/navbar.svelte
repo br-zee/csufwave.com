@@ -10,7 +10,7 @@
 
 <div class="top">
     <div class="header">
-        <p>logo goes here</p>
+        <a style="padding:0;" href="/"><img src="/logo_long.png" alt="wave_logo"></a>
     </div>
     
     <!-- desktop navbar -->
@@ -21,18 +21,18 @@
                 <li class="dropdown">
                     <a href="/about">About<span class="material-symbols-outlined">arrow_drop_down</span></a>
                     <ul class="about-dropdown dropdown-content">
-                        <li><a href="/">Who We Are</a></li>
-                        <li><a href="/">Board Officers</a></li>
+                        <li><a href="/about">Who We Are</a></li>
+                        <li><a href="/board">Board Officers</a></li>
                         <li><a href="/">Club History</a></li>
                     </ul>
                 </li>
                 <li class="dropdown">
-                    <a href="/">Tenants<span class="material-symbols-outlined">arrow_drop_down</span></a>
+                    <a href="/tenants">Tenants<span class="material-symbols-outlined">arrow_drop_down</span></a>
                     <ul class="tenants-dropdown dropdown-content">
-                        <li><a href="/">Service</a></li>
-                        <li><a href="/">Fellowship</a></li>
-                        <li><a href="/">Leadership</a></li>
-                        <li><a href="/">Philanthropy</a></li>
+                        <li><a href="/service">Service</a></li>
+                        <li><a href="/fellowship">Fellowship</a></li>
+                        <li><a href="/leadership">Leadership</a></li>
+                        <li><a href="/philanthropy">Philanthropy</a></li>
                     </ul>
                 </li>
                 <li><a href="/calendar">Calendar</a></li> 
@@ -51,13 +51,13 @@
                 <li><a href="/">Home</a></li>
                 <li><a href="/about">About<span class="material-symbols-outlined">arrow_drop_down</span></a></li>
                 <div class="body-text">
-                    <li><a href="/">Who We Are</a></li>
+                    <li><a href="/about">Who We Are</a></li>
                     <li><a href="/">Board Officers</a></li>
                     <li><a href="/">Club History</a></li>
                 </div>
                 <li><a href="/">Tenants<span class="material-symbols-outlined">arrow_drop_down</span></a></li>
                 <div class="body-text">
-                    <li><a href="/">Service</a></li>
+                    <li><a href="/service">Service</a></li>
                     <li><a href="/">Fellowship</a></li>
                     <li><a href="/">Leadership</a></li>
                     <li><a href="/">Philanthropy</a></li>
@@ -66,7 +66,7 @@
                 <li><a href="/contact">Contact</a></li> 
             </ul>
             {/if}
-            
+
         </button>
     </div>
 </div>
@@ -75,15 +75,18 @@
 <style>
     button {
         background: inherit;
+        color: inherit;
         border: none;
         cursor: pointer;
         width: 100%;
     }
     button:hover {
-        background: rgba(141, 205, 207, 0.8);
+        /* background: rgba(141, 205, 207, 0.8); */
+        background: rgba(68, 167, 250, 0.4);
     }
     button:active {
-        background: rgba(141, 205, 207, 1)
+        /* background: rgba(141, 205, 207, 1); */
+        background: rgba(68, 167, 250, 0.6);
     }
     .top {
         width: 100%;
@@ -91,17 +94,21 @@
     .header {
         display: flex;
         justify-content: center;
-        padding: 30px;
-        background: rgba(141, 205, 207, 0.3);
+        padding: 15px;
+        background: rgba(68, 167, 250, 0.13);
     }
     .nav {
         display: flex;
         justify-content: center;
         width: 100%;
         height: 4rem;
-        background: rgba(141, 205, 207, 0.6);
-        border-top: 3px solid rgba(141, 205, 207, 0.7);
-        border-bottom: 3px solid rgba(141, 205, 207, 0.7);
+        background: rgba(68, 167, 250, 0.3);
+        border-top: 3px solid rgba(87, 176, 248, 0.4);
+        border-bottom: 3px solid rgba(87, 176, 248, 0.4);
+
+        /* background: rgba(141, 205, 207, 0.6); */
+        /* border-top: 3px solid rgba(141, 205, 207, 0.7);
+        border-bottom: 3px solid rgba(141, 205, 207, 0.7); */
         /* border-bottom: 10px solid rgba(225 ,219, 205, 0.8); */
     }
     .desktop-nav {
@@ -133,15 +140,18 @@
         float: none;
         text-decoration: none;
         text-align: left;
-        background-color: rgba(178, 221, 222, 1);
-        border-left: 2px solid rgba(80, 208, 212, 0.9);
+        /* background: rgba(178, 221, 222, 1); */
+        /* border-left: 2px solid rgba(80, 208, 212, 0.9); */
+        background: rgba(183, 221, 246, 1);
+        border-left: 4px solid rgba(68, 167, 250, 0.5);
         color: rgba(0, 0, 0, 0.5);
         max-width: 100%;
         padding-top: 10px;
         padding-bottom: 10px;
     }
     .dropdown-content a:hover {
-        background: rgba(111, 207, 210, 0.9);
+        /* background: rgba(111, 207, 210, 0.9); */
+        background: rgba(114, 186, 235, 0.8);
         color: inherit;
     }
 
@@ -157,7 +167,8 @@
         display: inline;
     }
     a:hover {
-        color: rgba(100, 159, 162, 0.5);
+        /* color: rgba(100, 159, 162, 0.5); */
+        color: rgba(101, 181, 235, 0.3);
     }
     a {
         text-shadow: 1px 1px 2px rgb(0,0,0, 0.2);
@@ -188,8 +199,10 @@
         }
         .dropdown-content a {
             display: block;
-            background-color: rgba(136, 214, 216, 0.8);
-            border-left: 2px solid rgba(80, 208, 212, 0.9);
+            /* background: rgba(136, 214, 216, 0.8);
+            border-left: 2px solid rgba(80, 208, 212, 0.9); */
+            background: rgba(166, 213, 244, 1);
+            border-left: 4px solid rgba(68, 167, 250, 0.5);
             color: rgba(0, 0, 0, 0.5);
             font-size: 1.1rem;
         }
@@ -198,6 +211,7 @@
         }
         .tenants-dropdown {
             margin: 0 265px;
+            z-index: 0;
         }
         .about-dropdown a {
             margin: 0 120px;

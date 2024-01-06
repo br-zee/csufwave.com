@@ -38,7 +38,8 @@
     .line {
         width: 100%;
         height: 4px;
-        background-color: rgba(141, 205, 207, 0.7);
+        /* background: rgba(141, 205, 207, 0.7); */
+        background: rgba(68, 167, 250, 0.4);
         margin: 0 45px;
     }
     .button-box {
@@ -71,9 +72,9 @@
     /*Desktop*/
     @media screen and (min-width: 1300px) {
         button {
-            width: 25rem;
-            height: 7rem;
-            font-size: 2rem;
+            width: 23rem;
+            height: 6rem;
+            font-size: 1.7rem;
         }
         .call-to-action {
             gap: 5rem;

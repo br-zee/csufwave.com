@@ -51,12 +51,14 @@
         display: flex;
         align-items: center;
         text-align: center;
-        width: 18rem;
+        margin: auto;
+        width: 15rem;
         height: 20rem;
         background: rgba(225 ,219, 205, 0.8);
-        padding: 0 10px;
+        padding: 0 25px;
     }
     .img {
+        margin: auto;
         width: 18rem;
         height: 20rem;
         background: rgba(225 ,219, 205, 0.8);
@@ -78,6 +80,9 @@
     }
     /* Large Tablet and Laptop */
     @media screen and (min-width: 960px) {
+        .welcome {
+            width: 95%;
+        }
         .heading-text {
             font-size: 1.3rem;
         }
@@ -91,16 +96,25 @@
             width: 25rem;
         }
     }
+    /* Large Tablet and Laptop */
+    @media screen and (min-width: 1100px) {
+        .welcome {
+            width: 80%;
+        }
+        .paragraph p {
+            padding: 0 5px;
+        }
+    }
     /* Desktop */
     @media screen and (min-width: 1300px) {
         .welcome {
             width: 70%;
         }
         .paragraph {
-            width: 25rem;
+            width: 23rem;
         }
         .img {
-            width: 30rem;
+            width: 27rem;
         }
     }
 

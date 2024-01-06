@@ -167,10 +167,17 @@
     /*Desktop*/
     @media screen and (min-width: 1200px) {
         .carrd h2 {
-            font-size: 2rem;
+            font-size: 1.7rem;
             }
         .carrd p {
             font-size: 1.4rem;
         }
+    } 
+
+    /*Larger Desktop*/
+    @media screen and (min-width: 1300px) {
+        .carrd h2 {
+            font-size: 1.9rem;
+            }
     } 
 </style>
