@@ -2,15 +2,22 @@
     let isActive = false;
 
     function menuPress() {
-        if (isActive) { isActive = false; }
-        else { isActive = true; }
+        if (isActive) { isActive = false; document.getElementById("darken_background").style.opacity="0%";}
+    else { isActive = true; document.getElementById("darken_background").style.opacity="100%";}
     }
     
 </script>
 
+<!-- <div class="darken_background" id="darken_background"></div> -->
+
 <div class="top">
     <div class="header">
         <a style="padding:0;" href="/"><img src="/logo_long.png" alt="wave_logo"></a>
+
+        <div class="login body-text">
+            <span class="material-symbols-outlined login-icon">person</span>
+            <a href="/login" class="body-text">Login</a>
+        </div>
     </div>
     
     <!-- desktop navbar -->
@@ -20,7 +27,7 @@
                 <li><a href="/">Home</a></li>
                 <li class="dropdown">
                     <a href="/about">About<span class="material-symbols-outlined">arrow_drop_down</span></a>
-                    <ul class="about-dropdown dropdown-content">
+                    <ul class="about-dropdown dropdown-content" id="animate-dropdown">
                         <li><a href="/about">Who We Are</a></li>
                         <li><a href="/board">Board Officers</a></li>
                         <li><a href="/">Club History</a></li>
@@ -28,7 +35,7 @@
                 </li>
                 <li class="dropdown">
                     <a href="/tenants">Tenants<span class="material-symbols-outlined">arrow_drop_down</span></a>
-                    <ul class="tenants-dropdown dropdown-content">
+                    <ul class="tenants-dropdown dropdown-content" id="animate-dropdown">
                         <li><a href="/service">Service</a></li>
                         <li><a href="/fellowship">Fellowship</a></li>
                         <li><a href="/leadership">Leadership</a></li>
@@ -45,22 +52,31 @@
     <div class="mobile-nav heading-text">
         <button on:click={menuPress} class="nav dropdown mobile-dropdown" style="padding-top:5px;">
             <span style="font-size:3rem;" class="material-symbols-outlined">menu</span>
-
             {#if isActive}
-            <ul class="dropdown-content heading-text">
+            <ul class="dropdown-content heading-text" id="animate-dropdown-mobile">
                 <li><a href="/">Home</a></li>
-                <li><a href="/about">About<span class="material-symbols-outlined">arrow_drop_down</span></a></li>
+                <li>
+                    <a href="/about">
+                        <p style="margin:0; margin-left:15px; padding:0;">About</p>
+                        <span class="material-symbols-outlined">arrow_drop_down</span>
+                    </a>
+                </li>
                 <div class="body-text">
                     <li><a href="/about">Who We Are</a></li>
-                    <li><a href="/">Board Officers</a></li>
+                    <li><a href="/board">Board Officers</a></li>
                     <li><a href="/">Club History</a></li>
                 </div>
-                <li><a href="/">Tenants<span class="material-symbols-outlined">arrow_drop_down</span></a></li>
+                <li>
+                    <a href="/tenants">
+                        <p style="margin:0; margin-left:17px; padding:0;">Tenants</p>
+                        <span class="material-symbols-outlined">arrow_drop_down</span>
+                    </a>
+                </li>
                 <div class="body-text">
                     <li><a href="/service">Service</a></li>
-                    <li><a href="/">Fellowship</a></li>
-                    <li><a href="/">Leadership</a></li>
-                    <li><a href="/">Philanthropy</a></li>
+                    <li><a href="/fellowship">Fellowship</a></li>
+                    <li><a href="/leadership">Leadership</a></li>
+                    <li><a href="/philanthropy">Philanthropy</a></li>
                 </div>
                 <li><a href="/calendar">Calendar</a></li> 
                 <li><a href="/contact">Contact</a></li> 
@@ -73,6 +89,45 @@
 
 
 <style>
+    /* .darken_background {
+        background: rgba(0, 0, 0, 1);
+        opacity: 0%;
+        width: 96.5%;
+        height: 100%;
+        position: fixed;
+        size: fill;
+        z-index: -1;
+    } */
+    #animate-dropdown {
+        animation: contentDrop ease 0.25s 1;
+        animation-fill-mode: forwards;
+    }
+    @keyframes contentDrop {
+        0% {
+            /* top: 0px; */
+            top: 170px;
+            opacity: 0%;
+            /* z-index: -2; */
+        }
+        100% {
+            top: 184.5px;
+        }
+    }
+
+    #animate-dropdown-mobile {
+        animation: contentDropMobile ease 0.25s 1;
+        animation-fill-mode: forwards;
+    }
+    @keyframes contentDropMobile {
+        0% {
+            top: 130px;
+            opacity: 0%;
+        }
+        100% {
+            top: 144.2px;
+        }
+    }
+
     button {
         background: inherit;
         color: inherit;
@@ -82,7 +137,7 @@
     }
     button:hover {
         /* background: rgba(141, 205, 207, 0.8); */
-        background: rgba(68, 167, 250, 0.4);
+        background: rgba(163, 212, 252, 1);
     }
     button:active {
         /* background: rgba(141, 205, 207, 1); */
@@ -95,16 +150,19 @@
         display: flex;
         justify-content: center;
         padding: 15px;
-        background: rgba(68, 167, 250, 0.13);
+        background: rgba(207, 233, 253, 1);
+        /* background: rgba(246,215,176, 0.15); */
     }
     .nav {
         display: flex;
         justify-content: center;
         width: 100%;
         height: 4rem;
-        background: rgba(68, 167, 250, 0.3);
+        background: rgba(179, 219, 252, 1);
         border-top: 3px solid rgba(87, 176, 248, 0.4);
-        border-bottom: 3px solid rgba(87, 176, 248, 0.4);
+        border-bottom: 6px solid rgba(87, 176, 248, 0.4);
+        box-shadow: 0 8px rgba(68, 163, 241, 0.7);
+        margin-bottom: 10px;
 
         /* background: rgba(141, 205, 207, 0.6); */
         /* border-top: 3px solid rgba(141, 205, 207, 0.7);
@@ -130,7 +188,7 @@
     .dropdown-content {
         position: absolute;
         z-index: 1;
-        margin: 3px 0;
+        margin: 0;
     }
     .body-text {
         /* margin-left: 100px; */
@@ -178,9 +236,24 @@
         font-size: 21px;
     }
 
+    .login {
+        display: flex;
+        align-items: center;
+        position: absolute;
+        justify-content: right;
+        width: 100%;
+        margin-right: 40px;
+    }
+    .login-icon {
+        width: 20px;
+    }
+
+
     /*Small Tablet*/ 
     @media screen and (min-width: 620px) {
-
+        .login {
+            margin-right: 50px;
+        }
     }
 
     /*Large Tablet and Laptop*/
@@ -211,10 +284,18 @@
         }
         .tenants-dropdown {
             margin: 0 265px;
-            z-index: 0;
         }
         .about-dropdown a {
             margin: 0 120px;
+        }
+        .login {
+            margin-right: 100px;
+        }
+        .login-icon {
+            width: 5px;   
+        }
+        .login a {
+            font-size: 1.05rem;
         }
     }
 

@@ -10,10 +10,26 @@
 </div>
 
 <style>
+    .box {
+        animation: fadeInAnimation ease 2s;
+        animation-iteration-count: 1;
+        animation-fill-mode: forwards;
+    }
+    @keyframes fadeInAnimation {
+        0% {
+            opacity: 0%;
+        }
+        100% {
+            opacity: 100%;
+        }
+    }
+
     .title {
-        /* background: rgba(225 ,219, 205, 0.8); */
         /* background: rgba(141, 205, 207, 0.4); */
-        background: rgba(68, 167, 250, 0.2);
+        /* background: rgba(68, 167, 250, 0.2); */
+        background: rgba(196,227,254,1);
+        border: 6px groove rgba(68, 167, 250, 0.2);
+        border-radius: 15px;
         border-bottom: 50px solid rgba(225 ,215, 190, 0.6);
         max-height: 15rem;
         margin: auto 5rem;

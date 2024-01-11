@@ -63,10 +63,10 @@
         text-align: center;
     }
     .event h2 {
-        font-size: 1.5rem;
+        font-size: 1.1rem;
     }
     .body-text {
-        font-size: 1rem;
+        font-size: 0.7rem;
     }
     .box {
         padding-top: 5%;
@@ -136,6 +136,9 @@
 
     /*Small Tablet*/ 
     @media screen and (min-width: 620px) {
+        .event h2 {
+            font-size: 1.5rem;
+        }
         .image {
             width: 40%;
         }
