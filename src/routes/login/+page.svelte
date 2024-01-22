@@ -21,7 +21,7 @@
             login.style.display = "block";
 
             loading.style.display = "none";
-        }, 3000);
+        }, 4000);
     }
 </script>
 
@@ -44,7 +44,7 @@
             <div class="invalid body-text" id="invalid"></div>
 
             <div class="loading" id="loading">
-                <img src="../loading.gif" alt="loading...">
+                <img src="../loading_surf.gif" alt="loading...">
             </div>
 
             <div class="box-bottom">

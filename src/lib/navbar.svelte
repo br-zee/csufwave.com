@@ -1,11 +1,19 @@
 <script>
+    import { onMount } from "svelte";
+
+    let logged_in = "";
+
     let isActive = false;
 
     function menuPress() {
-        if (isActive) { isActive = false; document.getElementById("darken_background").style.opacity="0%";}
-    else { isActive = true; document.getElementById("darken_background").style.opacity="100%";}
+        if (isActive) { isActive = false; /*document.getElementById("darken_background").style.opacity="0%";*/}
+        else { isActive = true; /*document.getElementById("darken_background").style.opacity="100%";*/}
     }
     
+    onMount(() => {
+        logged_in = "Login";
+    });
+
 </script>
 
 <!-- <div class="darken_background" id="darken_background"></div> -->
@@ -16,7 +24,7 @@
 
         <div class="login body-text">
             <span class="material-symbols-outlined login-icon">person</span>
-            <a href="/login" class="body-text">Login</a>
+            <a href="/login" class="body-text">{logged_in}</a>
         </div>
     </div>
     
