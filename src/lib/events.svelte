@@ -83,7 +83,7 @@
     }
     .event {
         width: 90%;
-        height: 18rem;
+        height: 20rem;
         margin: 10px 50px;
         padding: 10px;
         background: rgba(225 ,219, 205, 0.6);
@@ -104,7 +104,7 @@
         width: 100%;
     }
     .text {
-        width: 80%;
+        width: 90%;
         padding-left: 20px;
     }
     p {
@@ -169,7 +169,7 @@
         .event {
             flex-direction: row;
             align-items: center;
-            height: 15rem;
+            height: 13rem;
         }
         .event h2 {
             font-size: 1.7rem;
@@ -198,7 +198,7 @@
             font-size: 1.9rem;
         }
         .event {
-            height: 20rem;
+            height: 15rem;
         }
     } 
 </style>
