@@ -11,7 +11,7 @@
 
         loading.style.display = "block";
 
-        setTimeout(function(){
+        setTimeout(function() {
             invalid.innerHTML = "invalid username or password";
             box.style.minHeight = "395px";
             user.style.borderBottom = "1.5px solid #DE9792";
@@ -44,7 +44,7 @@
             <div class="invalid body-text" id="invalid"></div>
 
             <div class="loading" id="loading">
-                <img src="../loading_surf.gif" alt="loading...">
+                <img id="load_gif" src="../loading_surf.gif" alt="loading...">
             </div>
 
             <div class="box-bottom">

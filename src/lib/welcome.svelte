@@ -18,7 +18,7 @@
                 </p>
             </div>
             <div class="img">
-                <img src="" alt="">image here
+                <img src="../home/welcome.jpg" alt="snowcial_group_welcome">
             </div> 
         </div>
         <span class="line-deco"></span>
@@ -61,27 +61,32 @@
         padding: 0 25px;
     }
     .img {
+        display: flex;
         margin: auto;
         width: 18rem;
         height: 20rem;
         background: rgba(225 ,219, 205, 0.8);
         padding: 0 10px;
     }
+    .img img {
+        width: 100%;
+        margin: auto;
+        box-shadow: 3px 3px 2px rgb(179, 169, 142);
+    }
     
     /* Small Tablet */
     @media screen and (min-width: 620px) {
         .body-text {
-            font-size: 1.1rem;
+            font-size: 1.4rem;
         }
         .desc {
-            gap: 1.5rem;
-            flex-direction: row;
+            gap: 1.2rem;
         }
         .paragraph {
-            width: 15rem;
+            width: 30rem;
         }
         .img {
-            width: 13rem;
+            width: 30rem;
         }
     }
     /* Large Tablet and Laptop */
@@ -96,13 +101,14 @@
             font-size: 1.3rem;
         }
         .desc {
-            gap: 3rem;
+            gap: 2.5rem;
+            flex-direction: row;
         }
         .paragraph {
             width: 20rem;
         }
         .img {
-            width: 25rem;
+            width: 29rem;
         }
     }
     /* Large Tablet and Laptop */
@@ -126,7 +132,7 @@
             width: 23rem;
         }
         .img {
-            width: 27rem;
+            width: 33rem;
         }
     }
 
