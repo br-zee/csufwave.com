@@ -13,11 +13,11 @@
                 <img src="../temp_banner.png" alt="temporary_banner">
             </div>
             <div class="text">
-                <h2 style="margin:5px;">2nd Spring General Meeting</h2>
+                <h2 style="margin:5px;">3rd Spring General Meeting</h2>
                 <div class="body-text">
                     <p>🗺️ Where: TSU Alvarado</p>
-                    <p>🗓️ When: Thursday, February 8th at 6PM!</p>
-                    <p>📜 Theme: TBD</p>
+                    <p>🗓️ When: Thursday, February 22nd at 6PM!</p>
+                    <p>📜 Theme: Musicals 🎵</p>
                     <p>🍽️ Aftersocial: TBD</p>
                 </div>
             </div>
@@ -185,10 +185,13 @@
     /*Desktop*/
     @media screen and (min-width: 1200px) {
         .carrd h2 {
-            font-size: 1.7rem;
+            font-size: 1.5rem;
             }
         .carrd p {
-            font-size: 1.4rem;
+            font-size: 1.1rem;
+        }
+        .carrd {
+            padding-block: 10px;
         }
     } 
 
