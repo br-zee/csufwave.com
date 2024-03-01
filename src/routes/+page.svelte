@@ -1,5 +1,4 @@
 <script>
-    import '../global.css'
     import Title from '$lib/title.svelte'
     import Welcome from '$lib/welcome.svelte'
     import CallToAction from '$lib/call-to-action.svelte';

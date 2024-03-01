@@ -1,4 +1,5 @@
 <script>
+    import '../global.css'
     import Nav from '$lib/navbar.svelte'
 </script>
 
@@ -25,4 +26,6 @@
         /* background: rgba(141, 205, 207, 0.6); */
         background: rgba(68, 167, 250, 0.3);
     }
+
+    
 </style>
