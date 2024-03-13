@@ -3,7 +3,7 @@
     import Nav from '$lib/navbar.svelte'
 </script>
 
-<main>
+<main class>
     <Nav />
     <!-- page content -->
     <slot></slot>

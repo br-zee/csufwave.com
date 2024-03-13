@@ -1,6 +1,6 @@
 <script>
     import { onMount } from "svelte";
-
+    
     let logged_in = "";
     let isActive = false;
 

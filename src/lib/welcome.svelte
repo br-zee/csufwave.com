@@ -59,6 +59,7 @@
         height: 20rem;
         background: rgba(225 ,219, 205, 0.8);
         padding: 0 25px;
+        letter-spacing: 0.4px;
     }
     .img {
         display: flex;

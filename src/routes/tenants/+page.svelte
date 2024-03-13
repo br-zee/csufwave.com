@@ -38,7 +38,7 @@
 <span class="heading-text box" style="padding:0; padding-top: 10px;"><h1>Tenants</h1></span>
 <span class="body-text"><p style="margin-block: 0 35px; text-align:center;">Click the boxes for more info!</p></span>
 
-<Counter values={hourCounter} duration = "1000" random="false" minspeed = "0" let:counterResult>
+<Counter values={hourCounter} duration = "2000" random="false" minspeed = "0" let:counterResult>
 
 <div class="box">
     <!-- svelte-ignore a11y-no-static-element-interactions -->
@@ -148,17 +148,6 @@
         font-size: 1.4rem;
     }
 
-
-
-    @keyframes counter {
-        0% {
-
-        }
-        100% {
-
-        }
-    }
-
     /*Small Tablet*/ 
     @media screen and (min-width: 620px) {
         .tenant h1 {
@@ -193,22 +182,6 @@
             gap: 35px;
         }
 
-        .zoomOut1, .zoomOut2, .zoomOut3, .zoomOut4 {
-            animation: contentZoomOut ease 0.3s 1;
-            animation-fill-mode: forwards;
-        }
-        @keyframes contentZoomOut {
-            0% {
-                width: 280px;
-                height: 420px;
-                margin-bottom: 50px;
-            }
-            100% {
-                width: 260px;
-                height: 400px;
-            }
-        }
-
         .zoomIn1, .zoomIn2, .zoomIn3, .zoomIn4 {
             animation: contentZoomIn ease 0.3s 1;
             animation-fill-mode: forwards;
@@ -222,6 +195,22 @@
                 width: 280px;
                 height: 420px;
                 margin-bottom: 50px;
+            }
+        }
+
+        .zoomOut1, .zoomOut2, .zoomOut3, .zoomOut4 {
+            animation: contentZoomOut ease 0.3s 1;
+            animation-fill-mode: forwards;
+        }
+        @keyframes contentZoomOut {
+            0% {
+                width: 280px;
+                height: 420px;
+                margin-bottom: 50px;
+            }
+            100% {
+                width: 260px;
+                height: 400px;
             }
         }
 
