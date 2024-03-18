@@ -17,8 +17,8 @@
                 <div class="body-text">
                     <p>🗺️ Where: TSU Alvarado</p>
                     <p>🗓️ When: Thursday, March 21st at 6PM!</p>
-                    <p>📜 Theme: TBD</p>
-                    <p>🍽️ Aftersocial: TBD</p>
+                    <p>📜 Theme: ✅ ELECTIONS</p>
+                    <p>🍽️ Aftersocial: N/A</p>
                 </div>
             </div>
         </div>
