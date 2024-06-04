@@ -71,13 +71,13 @@
 
 
     <div class="twenty-four-hour stretch-box">
-        <h1 class="heading-text box" style="font-size: 3rem; padding-top: 100px; letter-spacing: 1px;">24 Hour Service</h1>
+        <h1 class="heading-text box twenty-four-title">Service 24/7</h1>
         
         {#if y <= windowSize}
             <div class="service-showcase box fadeOut">
                 <div class="service-picture">
                     <div class="service-text">
-                        <h1 class="heading-text">title</h1>
+                        <h1 class="heading-text">24 Hour Service</h1>
                         <p class="body-text">
                             Experience all forms of service in this one single event, 
                             spanning the course of twenty-four hours!
@@ -89,10 +89,11 @@
         {/if}
 
         {#if y > windowSize}
+            <div class="twenty-four-box"></div>
             <div class="service-showcase box fadeIn">
                 <div class="service-picture">
                     <div class="service-text">
-                        <h1 class="heading-text">title</h1>
+                        <h1 class="heading-text">24 Hour Service</h1>
                         <p class="body-text">
                             Experience all forms of service in this one single event, 
                             spanning the course of twenty-four hours!
@@ -200,7 +201,24 @@
         display: flex;
         flex-direction: column;
         margin: auto;
+        padding-top: 100px;
     }    
+    .twenty-four-title {
+        max-width: 50%;
+        margin: auto;
+        font-size: 3rem; 
+        letter-spacing: 1px;
+        padding-bottom: 50px;        
+    }
+    .twenty-four-box {
+        width: 100%;
+        height: 10%;
+        position: absolute;
+        top: 100px;
+        background: rgb(107,119,132, 0.2);
+        border-block: solid 4px rgb(80,89,100);
+        border-radius: 10px;
+    }
     .twenty-four-hour .service-picture {
         background: rgb(107, 119, 132);
         border-block: 5px solid rgb(80, 89, 100);

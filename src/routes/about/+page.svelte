@@ -9,7 +9,13 @@
     <div class="desc">
         <div class="paragraph left-p">
             <h1 class="heading-text">About Us</h1>
-            <h1 class="body-text">bottom text</h1>
+            <h1 class="body-text">
+                We are W.A.V.E., standing for Work, Achieve, Volunteer, Excel! We are a service club 
+                that deals with various community service events from around the Orange County area.
+                Being able to help out our community is something we are hugely passionate about!
+                Aside from service, you will also be able to make long lasting friendships and
+                memories!
+            </h1>
         </div>
         <div class="photo">
 
@@ -75,6 +81,8 @@
     }
     .paragraph .body-text {
         font-size: 1rem;
+        letter-spacing: 0.5px;
+        font-weight: normal;
     }
     .about {
         display: flex;
@@ -97,7 +105,7 @@
         width: 80%;
         height: 12rem;
         background-color: rgba(225 ,219, 205, 0.6);
-        padding: 4px 4px;
+        padding: 4px 30px;
     }
     .left-p {
         box-shadow: 8px 8px 2px rgba(225 ,219, 205, 0.9), 10px 10px 5px rgba(225 ,219, 205, 1);
@@ -129,12 +137,13 @@
         }
         .paragraph {
             width: 50%;
-            height: 13rem;
-            padding: 15px 4px;
+            height: 15rem;
+            padding: 15px 50px;
         }
         .photo {
             width: 40%;
             height: 15rem;
+            padding: 15px 50px;
         }
         .desc {
             flex-direction: row;

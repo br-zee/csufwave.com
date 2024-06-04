@@ -32,8 +32,11 @@
     }
     button:hover, button:active {
         cursor: pointer;
-        background-color: rgba(225 ,215, 190, 0.9);
-        border-bottom: 8px solid rgb(219, 207, 175);
+        background-color: rgb(225,216,194);
+        border-bottom: 8px solid rgb(225,216,194);
+
+        /* background-color: rgba(225 ,215, 190, 0.9); */
+        /* border-bottom: 8px solid rgb(219, 207, 175); */
     }
     .line {
         width: 100%;

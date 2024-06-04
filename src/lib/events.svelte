@@ -13,11 +13,11 @@
                 <img src="../temp_banner.png" alt="temporary_banner">
             </div>
             <div class="text">
-                <h2 style="margin:5px;">5th Spring General Meeting</h2>
+                <h2 style="margin:5px;">1st Summer General Meeting</h2>
                 <div class="body-text">
-                    <p>🗺️ Where: TSU Alvarado</p>
-                    <p>🗓️ When: Thursday, March 21st at 6PM!</p>
-                    <p>📜 Theme: ✅ ELECTIONS</p>
+                    <p>🗺️ Where: 🖥️ Zoom</p>
+                    <p>🗓️ When: Wednesday, June 5th at 5:30PM!</p>
+                    <p>📜 Theme: Cat 😺</p>
                     <p>🍽️ Aftersocial: N/A</p>
                 </div>
             </div>
