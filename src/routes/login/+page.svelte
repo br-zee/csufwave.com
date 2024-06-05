@@ -21,6 +21,8 @@
             login.style.display = "block";
 
             loading.style.display = "none";
+            
+            window.location.href = "/profile";
         }, 4000);
     }
 </script>

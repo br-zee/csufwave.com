@@ -37,7 +37,7 @@
                     <ul class="about-dropdown dropdown-content" id="animate-dropdown">
                         <li><a href="/about">Who We Are</a></li>
                         <li><a href="/board">Board Officers</a></li>
-                        <li><a href="/">Club History</a></li>
+                        <li><a href="/club-history">Club History</a></li>
                     </ul>
                 </li>
                 <li class="dropdown">
@@ -71,7 +71,7 @@
                 <div class="body-text">
                     <li><a href="/about">Who We Are</a></li>
                     <li><a href="/board">Board Officers</a></li>
-                    <li><a href="/">Club History</a></li>
+                    <li><a href="/club-history">Club History</a></li>
                 </div>
                 <li>
                     <a href="/tenants">
