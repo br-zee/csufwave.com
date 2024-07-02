@@ -29,8 +29,8 @@
                     <a href="/about">About<span class="material-symbols-outlined">arrow_drop_down</span></a>
                     <ul class="about-dropdown dropdown-content" id="animate-dropdown">
                         <li><a href="/about">Who We Are</a></li>
-                        <li><a href="/board">Board Officers</a></li>
-                        <li><a href="/club-history">Club History</a></li>
+                        <li><a href="/about/board">Board Officers</a></li>
+                        <li><a href="/about/club-history">Club History</a></li>
                     </ul>
                 </li>
                 <li class="dropdown">
@@ -63,8 +63,8 @@
                 </li>
                 <div class="body-text">
                     <li><a href="/about">Who We Are</a></li>
-                    <li><a href="/board">Board Officers</a></li>
-                    <li><a href="/club-history">Club History</a></li>
+                    <li><a href="/about/board">Board Officers</a></li>
+                    <li><a href="/about/club-history">Club History</a></li>
                 </div>
                 <li>
                     <a href="/tenants">
