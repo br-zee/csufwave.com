@@ -1,18 +1,8 @@
 import { supabase } from '$lib/supabaseClient.js';
+import { transporter } from '$lib/transporter.js';
 import { fail, redirect } from '@sveltejs/kit';
 import { createSession } from '$lib/store/sessionStore.js';
 import bcrypt from 'bcrypt';
-import nodemailer from 'nodemailer';
-
-const transporter = nodemailer.createTransport({
-    host: "smtp.gmail.com",
-    port: 465,
-    secure: true,
-    auth: {
-        user: "csuf.wave.tech@gmail.com",
-        pass: "emul tlji prdu dqmw"
-    },
-});
 
 export const actions = {
     login: async ({ request, cookies }) => {
@@ -98,7 +88,7 @@ export const actions = {
                         <b>Click this link to reset your password:</b>
                     </p> 
                     <br />
-                    <a href="http://localhost:5173/profile/reset_password?id=${id}" style="font-size: 1.2rem; margin: 20px 125px;">
+                    <a href="http://csufwave.com/profile/reset_password?id=${id}" style="font-size: 1.2rem; margin: 20px 125px;">
                         <button style="margin: 10px 0; padding: 10px 25px; background: white; border: none;">Reset password</button>
                     </a> 
                     <br />

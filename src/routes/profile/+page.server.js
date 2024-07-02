@@ -1,7 +1,7 @@
 import { supabase } from '$lib/supabaseClient.js';
 import { redirect } from '@sveltejs/kit';
 
-export async function load({ cookies }) {
+export async function load({ cookies, url }) {
     const sessionId = cookies.get('sessionId');
 
     const { data: firstData, error: firstError } = await supabase.from('users').select(`

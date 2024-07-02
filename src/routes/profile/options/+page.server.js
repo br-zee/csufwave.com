@@ -1,19 +1,52 @@
 import { supabase } from '$lib/supabaseClient.js';
+import { transporter } from '$lib/transporter.js';
 import { redirect, fail } from '@sveltejs/kit';
 import bcrypt from 'bcrypt';
-import nodemailer from 'nodemailer';
-
 
 const saltRounds = 10;
-const transporter = nodemailer.createTransport({
-    host: "smtp.gmail.com",
-    port: 465,
-    secure: true,
-    auth: {
-        user: "csuf.wave.tech@gmail.com",
-        pass: "emul tlji prdu dqmw"
-    },
-});
+
+export async function load({ cookies, url }) {
+    const success = url.searchParams.get('email-change-success');
+
+    if (success != null && success) {
+        return { emailChanged: true };
+    }
+
+    const sessionId = cookies.get('sessionId');
+    const token = url.searchParams.get('token');
+
+    if (sessionId != undefined) {
+        const { error: firstError } = await supabase.from('users').select(`
+            userid, uuid
+        `).eq('uuid', sessionId);
+
+        if (firstError) {
+            // console.error('Error fetching data', firstError);
+            cookies.delete('sessionId', { path: '/'} );
+            throw redirect(303, '/login');
+        }
+    }
+
+    if (token != null) {
+        const { data, error: secondError } = await supabase.from('tokens').select(`
+            uid, email
+        `).eq('token', token);
+        if (secondError) { return secondError; }
+        if (data.length < 1) { throw redirect(303, '/') }
+    
+        const uid = data[0]['uid'];
+        const newEmail = data[0]['email'];
+
+        const { error: thirdError } = await supabase.from('users').update( {email: newEmail} ).eq('userid', uid);
+        if (thirdError) { return thirdError; }
+        
+        const { error: fourthError } = await supabase.from('tokens').delete().eq('uid', uid);
+        if (fourthError) { return fourthError; }
+        
+        throw redirect(303, '/profile/options?email-change-success=true')
+    }
+}
+
 
 export const actions = {
     change_password: async ({ request, cookies }) => {
@@ -84,7 +117,7 @@ export const actions = {
                         <b>Click this link to confirm your email:</b>
                     </p> 
                     <br />
-                    <a href="http://localhost:5173/profile/options?token=${token}" style="font-size: 1.2rem; margin: 20px 125px;">
+                    <a href="http://csufwave.com/profile/options?token=${token}" style="font-size: 1.2rem; margin: 20px 125px;">
                         <button style="margin: 10px 0; padding: 10px 25px; background: white; border: none;">Reset password</button>
                     </a> 
                     <br />
@@ -105,19 +138,6 @@ export const actions = {
     }
 }
 
-export async function load({ cookies }) {
-    const sessionId = cookies.get('sessionId');
-
-    const { data: firstData, error: firstError } = await supabase.from('users').select(`
-        userid, uuid
-    `).eq('uuid', sessionId);
-
-    if (firstError) {
-        // console.error('Error fetching data', firstError);
-        cookies.delete('sessionId', { path: '/'} );
-        throw redirect(303, '/login');
-    }
-}
 
 async function getSessionID(id) {
     const { data, error } = await supabase.from('users')
