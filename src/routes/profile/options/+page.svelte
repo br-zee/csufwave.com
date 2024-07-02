@@ -1,9 +1,16 @@
 <script>    
 import { enhance } from '$app/forms';
-export let form;    
+export let form, data;    
 </script>
 
 <div class='box'>
+    
+    {#if data['emailChanged']}
+    <div class="result notification-box">
+        <p class="notification">Email has been changed</p>
+    </div>
+    {/if}  
+    
     <a href="/profile"><button>Back</button></a>
     <div class="change_forms">
         <form method="POST" action="?/change_password" 
@@ -69,5 +76,17 @@ export let form;
     }
     .result {
         text-align: center;
+    }
+    .notification-box {
+        position: absolute;
+        top: 200px;
+        background: rgb(117, 255, 117);
+        width: 50vw;
+        height: 2rem;
+    }
+    .notification {
+        text-align: center;
+        margin-block: 10px;
+        
     }
 </style>

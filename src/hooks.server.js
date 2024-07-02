@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 
-const logOutprotectedRoutes = ['/profile', '/profile/options', '/profile/admin'];
+const logOutprotectedRoutes = ['/profile', '/profile/admin'];
 const logInProtectedRoutes = ['/login'];
 
 export const handle = async({event, request, resolve}) => {
