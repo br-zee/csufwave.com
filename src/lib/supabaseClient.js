@@ -1,7 +1,4 @@
 import { createClient } from '@supabase/supabase-js';
-import { env } from '$env/dynamic/private';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from '$env/static/private';
 
-const supabaseUrl = env.SUPABASE_URL
-const supabaseKey = env.SUPABASE_ANON_KEY
-
-export const supabase = createClient(supabaseUrl, supabaseKey);
+export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
