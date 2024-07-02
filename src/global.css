@@ -2,13 +2,19 @@
     min-height: 100%;
     height: 100%;
 } */
+html {
+    scroll-behavior: smooth;
+    background: rgba(68, 167, 250, 0.15);
+}
 body {
     margin: 0 5px;
     /* border-left: solid rgba(141, 205, 207, 0.7) 10px;
     border-right: solid rgba(141, 205, 207, 0.7) 10px; */
     border-left: solid rgba(190, 224, 253, 1) 10px;
     border-right: solid rgba(190, 224, 253, 1) 10px;
-    /* overflow: hidden; */
+    /* position: relative; */
+    /* background: rgba(68, 167, 250, 0.15); */
+
 }
 .box {   
     display: flex;
