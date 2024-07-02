@@ -1,18 +1,11 @@
-<script>
-    import { onMount } from "svelte";
+<script>   
     
-    let logged_in = "";
     let isActive = false;
 
     function menuPress() {
         if (isActive) { isActive = false; /*document.getElementById("darken_background").style.opacity="0%";*/}
         else { isActive = true; /*document.getElementById("darken_background").style.opacity="100%";*/}
     }
-    
-    onMount(() => {
-        logged_in = "Login";
-    });
-
 </script>
 
 <!-- <div class="darken_background" id="darken_background"></div> -->
@@ -21,10 +14,10 @@
     <div class="header">
         <a style="padding:0;" href="/"><img src="/logo_long.png" alt="wave_logo"></a>
 
-        <div class="login body-text">
+        <!-- <div class="login body-text">
             <span class="material-symbols-outlined login-icon">person</span>
             <a href="/login" class="body-text">{logged_in}</a>
-        </div>
+        </div> -->
     </div>
     
     <!-- desktop navbar -->
@@ -243,7 +236,7 @@
         font-size: 21px;
     }
 
-    .login {
+    /* .login {
         display: flex;
         align-items: center;
         position: absolute;
@@ -253,14 +246,14 @@
     }
     .login-icon {
         width: 20px;
-    }
+    } */
 
 
     /*Small Tablet*/ 
     @media screen and (min-width: 620px) {
-        .login {
+        /* .login {
             margin-right: 50px;
-        }
+        } */
     }
 
     /*Large Tablet and Laptop*/
@@ -295,7 +288,7 @@
         .about-dropdown a {
             margin: 0 120px;
         }
-        .login {
+        /* .login {
             margin-right: 100px;
         }
         .login-icon {
@@ -303,7 +296,7 @@
         }
         .login a {
             font-size: 1.05rem;
-        }
+        } */
     }
 
     /*Desktop*/

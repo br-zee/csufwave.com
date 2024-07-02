@@ -127,13 +127,19 @@
             font-size: 1.4rem;
         }
         .welcome {
-            width: 70%;
+            width: 75%;
         }
         .paragraph {
             width: 23rem;
         }
         .img {
             width: 33rem;
+        }
+    }
+
+    @media screen and (min-width: 1500px) {
+        .welcome {
+            width: 65%;
         }
     }
 

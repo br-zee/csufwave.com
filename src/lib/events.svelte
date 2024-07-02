@@ -13,11 +13,11 @@
                 <img src="../temp_banner.png" alt="temporary_banner">
             </div>
             <div class="text">
-                <h2 style="margin:5px;">1st Summer General Meeting</h2>
+                <h2 style="margin:5px;">2nd Summer General Meeting</h2>
                 <div class="body-text">
-                    <p>🗺️ Where: 🖥️ Zoom</p>
-                    <p>🗓️ When: Wednesday, June 5th at 5:30PM!</p>
-                    <p>📜 Theme: Cat 😺</p>
+                    <p>🗺️ Where: 🖥️ Zoom (Link on FB!)</p>
+                    <p>🗓️ When: Wednesday, July 3rd at 5:00 PM!</p>
+                    <p>📜 Theme: TBD</p>
                     <p>🍽️ Aftersocial: N/A</p>
                 </div>
             </div>
@@ -46,12 +46,10 @@
             </div>
         </div> -->
         
-        <div class="carrd">
-            <a href="https://waveatcsuf.carrd.co/" target="_blank">
-                <h2 style="margin-bottom:0" class="heading-text"><u>Click to see more events!</u></h2>
-                <p class="body-text">Any important forms or links can also be found here</p>
-            </a>
-        </div>
+        <a class="carrd" href="https://waveatcsuf.carrd.co/" target="_blank">
+            <h2 style="margin-bottom:0" class="heading-text"><u>Click to see more events!</u></h2>
+            <p class="body-text">Any important forms or links can also be found here</p>
+        </a>
 
         <span class="line-deco"></span>
     </div>
@@ -102,6 +100,8 @@
     }
     img {
         width: 100%;
+        max-width: 500px;
+        object-fit: cover;
     }
     .text {
         width: 90%;
@@ -119,6 +119,7 @@
         border-right: 3px solid rgba(215, 206, 175, 0.7);
         text-align: center;
         display: flex;
+        flex-direction: column;
         justify-content: center;
         align-items: center;
         margin: 5px;
@@ -129,7 +130,7 @@
         border-left: 3px solid rgba(215, 206, 175, 0.9);
         border-right: 3px solid rgba(215, 206, 175, 0.9);
     }
-    .carrd a {
+    a {
         padding-bottom: 15px;
     }
     .carrd h2 {
@@ -150,7 +151,7 @@
         .image {
             width: 90%;
             height: 50%;
-            align-items: center;
+            justify-content: center;
         }
         .body-text {
             font-size: 1.2rem;
@@ -201,7 +202,10 @@
             font-size: 1.9rem;
         }
         .event {
-            height: 15rem;
+            height: 20rem;
+        }
+        .image {
+            height: 85%;
         }
     } 
 </style>
