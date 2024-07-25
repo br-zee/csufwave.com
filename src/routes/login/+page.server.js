@@ -69,7 +69,7 @@ export const actions = {
         const { error } = await supabase.from('users').update({ uuid: id }).eq('email', email);
         if (error) { return error; }
 
-        const info = sendEmail();        
+        const info = await sendEmail(email, user, id);        
         return { emailSent: true, emailInfo: info }
     }
 };
@@ -104,10 +104,10 @@ async function findEmail(email) {
     };
 }
 
-async function sendEmail() {
-
+async function sendEmail(email, user, id) {
+    let info;
     try {
-        const info = await transporter.sendMail({
+        info = await transporter.sendMail({
             from: '"CSUF W.A.V.E. WebTech" <tech@csufwave.com>',
             to: email,
             subject: "Password Reset Request",

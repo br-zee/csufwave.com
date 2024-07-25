@@ -8,11 +8,11 @@ let resetId;
 
 export async function load({ url }) {
     resetId = url.searchParams.get('id');
-    if (resetId == null) { throw redirect(303, '/') }
+    // if (resetId == null) { throw redirect(303, '/') }
 
     const { data, error } = await supabase.from('users').select('pass').eq('uuid', resetId);
     if (error) { return error; }
-    if (data.length < 1) { throw redirect(303, '/'); }
+    // if (data.length < 1) { throw redirect(303, '/'); }
 
 }
 
