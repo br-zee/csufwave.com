@@ -4,17 +4,6 @@ import { fail, redirect } from '@sveltejs/kit';
 import { createSession } from '$lib/store/sessionStore.js';
 import bcrypt from 'bcrypt';
 
-// import { Resend } from 'resend'; 
-
-// const resend = new Resend('re_h6iGbqAY_6gpjzu9p8aNYR8NCT6pPCKuJ');
-
-// resend.emails.send({
-//     from: 'csuf.wave.tech@gmail.com',
-//     to: 'brianzee2004@gmail.com',
-//     subject: 'hi',
-//     html: '<h1>hello</h1>'
-// })
-
 export const actions = {
     login: async ({ request, cookies }) => {
         const formData = await request.formData();
@@ -80,9 +69,9 @@ export const actions = {
         const { error } = await supabase.from('users').update({ uuid: id }).eq('email', email);
         if (error) { return error; }
 
-        await transporter.sendMail({
+        const info = await transporter.sendMail({
+            from: '"CSUF W.A.V.E. WebTech" <tech@csufwave.com>',
             to: email,
-            from: '"CSUF W.A.V.E. WebTech" <csuf.wave.tech@gmail.com>',
             subject: "Password Reset Request",
             html: 
             `
