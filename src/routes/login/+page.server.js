@@ -70,7 +70,7 @@ export const actions = {
         if (error) { return error; }
 
         const info = await sendEmail(email, user, id);        
-        return { emailSent: true, emailInfo: info }
+        return { emailSent: true, emailInfo: info.messageId }
     }
 };
 

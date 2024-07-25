@@ -12,7 +12,7 @@
     }
 
     export let form;
-    console.log(form?.emailinfo.messageId);
+    $: console.log(form?.emailInfo);
 
     $: if (form?.incorrect) {
         setTimeout(() => {
