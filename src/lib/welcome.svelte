@@ -65,7 +65,7 @@
         display: flex;
         margin: auto;
         width: 18rem;
-        height: 20rem;
+        height: 12rem;
         background: rgba(225 ,219, 205, 0.8);
         padding: 0 10px;
     }
@@ -88,6 +88,7 @@
         }
         .img {
             width: 30rem;
+            height: 20rem;
         }
     }
     /* Large Tablet and Laptop */

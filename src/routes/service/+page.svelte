@@ -28,7 +28,7 @@
     <div class="vps body-text box" style="padding:0; padding-bottom: 50px;"> 
         <div class="vps-desc">
             <img src="../BlankOutline.jpg" alt="vps">
-            <p> <u><b>Vice President of Service</b></u> <br /> Kimi Matsumoto</p>
+            <p> <u><b>Vice President of Service</b></u> <br /> Zack Taylor</p>
         </div>
         <div class="vps-text">
             <p> We at CSUF WAVE offer our members a wide variety of service projects that provide 

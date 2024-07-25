@@ -5,13 +5,10 @@
 
     export let data;
     let logged_in = '';
-    
-    onMount(() => {
-        if (data['session'] == true) {
-            logged_in = 'Profile';
-        }
-        else { logged_in = 'Login';}
-    })
+
+    $: 
+    if (data['session'] == true) { logged_in = 'Profile'; }
+    else { logged_in = 'Login'; }
     
 </script>
 

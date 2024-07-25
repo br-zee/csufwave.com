@@ -115,7 +115,7 @@
             <h5>You can access your username and change your password in the reset password field above, using the email submitted when you applied for membership. <span><i>If you do not know what e-mail you used, message the current Technology chair!</i></span></h5>
             <h4>I have another problem!</h4>
             <h5>Contact the Technology chair!</h5>
-            <a href="/contact"><button class="faq-submit heading-text">Contact info</button></a>
+            <a href="/contact/#tech"><button class="faq-submit heading-text">Contact info</button></a>
         </div>
     </div>
     {/if}
