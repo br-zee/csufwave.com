@@ -13,10 +13,10 @@
                 <img src="../temp_banner.png" alt="temporary_banner">
             </div>
             <div class="text">
-                <h2 style="margin:5px;">2nd Summer General Meeting</h2>
+                <h2 style="margin:5px;">3rd Summer General Meeting</h2>
                 <div class="body-text">
                     <p>🗺️ Where: 🖥️ Zoom (Link on FB!)</p>
-                    <p>🗓️ When: Wednesday, July 3rd at 5:00 PM!</p>
+                    <p>🗓️ When: Wednesday, August 7th at 5:00 PM!</p>
                     <p>📜 Theme: TBD</p>
                     <p>🍽️ Aftersocial: N/A</p>
                 </div>
