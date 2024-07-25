@@ -2,6 +2,14 @@
     import { enhance } from '$app/forms';
     
     export let form;
+    let new_pw, new_pw_confirm
+
+    function reset() { 
+        setTimeout(() => {
+            new_pw.value = '';
+            new_pw_confirm.value = '';
+        }, 1000);
+    }
 </script>
 
 
@@ -16,10 +24,10 @@
         }}
     >
         <label for="input-new-password">Input new password:</label>
-        <input class="body-text" type="password" name="input-new-password" id="input-new-password">
+        <input class="body-text" type="password" name="input-new-password" id="input-new-password" bind:this={new_pw}>
         <label for="confirm-new-password">Confirm new password:</label>
-        <input class="body-text" type="password" name="confirm-new-password" id="confirm-new-password">
-        <button class="body-text" type="submit">Reset password</button>
+        <input class="body-text" type="password" name="confirm-new-password" id="confirm-new-password" bind:this={new_pw_confirm}>
+        <button class="body-text" type="submit" on:click={reset}>Reset password</button>
 
         {#if form?.do_not_match}
         <div class="flex">

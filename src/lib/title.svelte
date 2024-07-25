@@ -20,7 +20,7 @@
     onMount(() => {
         iframe.width = gallery.offsetWidth;
         iframe.height = gallery.scrollHeight;
-        // setInterval(nextImg, 8000);
+        setInterval(nextImg, 8000);
     })
 
 </script>

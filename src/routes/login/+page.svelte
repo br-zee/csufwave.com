@@ -106,6 +106,11 @@
                     <p><i>Success! A verification email has been sent to the associated account if it exists.</i></p>
                 </div>
             {/if}
+            {#if form?.emailFailedtoSend}
+                <div class="notification">
+                    <p><i>Email could not send. Please try again later.</i></p>
+                </div>
+            {/if}
             <button class="faq-submit heading-text" type="submit" style="margin-top: 5px;">Reset password</button>
         </form>
 

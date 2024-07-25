@@ -1,5 +1,7 @@
 import { supabase } from "$lib/supabaseClient.js";
 import { redirect, fail } from "@sveltejs/kit";
+import { createSession } from '$lib/store/sessionStore.js';
+
 import bcrypt from "bcrypt";
 
 let resetId;
@@ -10,7 +12,7 @@ export async function load({ url }) {
 
     const { data, error } = await supabase.from('users').select('pass').eq('uuid', resetId);
     if (error) { return error; }
-    if (data[0]['pass'] != '') { throw redirect(303, '/'); }
+    if (data.length < 1) { throw redirect(303, '/'); }
 
 }
 
@@ -37,10 +39,13 @@ export const actions = {
 
         const saltRounds = 10;
         const passHash = bcrypt.hashSync(pw_first, saltRounds);
+
+        const new_id = await createSession(email, pw_first);
         
         const { error:passError } = await supabase.from('users').update({ pass: passHash }).eq('uuid', id);
-        const { error:uuidError } = await supabase.from('users').update({ uuid: passHash }).eq('email', email);
+        const { error:uuidError } = await supabase.from('users').update({ uuid: new_id['id']}).eq('email', email);
         if (passError || uuidError) {
+            console.log(passError, uuidError)
             return { passError, uuidError };
         }
         return {success: true}

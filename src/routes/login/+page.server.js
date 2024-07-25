@@ -61,7 +61,7 @@ export const actions = {
         const data = await findEmail(email);
         if (await data == false) {
             // console.log(await findEmail());
-            return { emailSent: true }
+            return { emailFailedtoSend: true }
         }
         const user = data['users'][0]['userid'];
         
@@ -88,7 +88,7 @@ export const actions = {
                         <b>Click this link to reset your password:</b>
                     </p> 
                     <br />
-                    <a href="http://csufwave.com/profile/reset_password?id=${id}" style="font-size: 1.2rem; margin: 20px 125px;">
+                    <a href="https://csufwave.com/profile/reset_password?id=${id}" style="font-size: 1.2rem; margin: 20px 125px;">
                         <button style="margin: 10px 0; padding: 10px 25px; background: white; border: none;">Reset password</button>
                     </a> 
                     <br />
