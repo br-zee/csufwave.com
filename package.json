@@ -23,6 +23,7 @@
 		"bcrypt": "^5.1.1",
 		"dotenv": "^16.4.5",
 		"nodemailer": "^6.9.13",
+		"resend": "^3.5.0",
 		"svelte-counter": "^1.0.0",
 		"uuidv4": "^6.2.13"
 	}
