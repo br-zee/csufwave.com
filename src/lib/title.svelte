@@ -18,8 +18,13 @@
     }    
 
     onMount(() => {
-        iframe.width = gallery.offsetWidth;
-        iframe.height = gallery.scrollHeight;
+        try {
+            iframe.width = gallery.offsetWidth;
+            iframe.height = gallery.scrollHeight;
+        }
+        catch(err) {
+            console.error(err);
+        }
         setInterval(nextImg, 8000);
     })
 
