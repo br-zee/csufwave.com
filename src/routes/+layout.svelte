@@ -19,7 +19,7 @@
             <div class="login-header">
                 <div class="login body-text">
                     <span class="material-symbols-outlined login-icon">person</span>
-                    <a href="/login">{logged_in}</a>
+                    <a href="/{logged_in.toLowerCase()}">{logged_in}</a>
                 </div>
             </div>
         </div>

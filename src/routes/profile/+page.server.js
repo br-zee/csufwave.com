@@ -12,8 +12,16 @@ export async function load({ cookies, url }) {
         cookies.delete('sessionId', { path: '/'} );
         throw redirect(303, '/login');
     }
+    
+    let user;
+    try {
+        user = firstData[0]['userid'];   
+    }   
+    catch(err) {
+        cookies.delete('sessionId', { path: '/'} );
+        throw redirect(303, '/login');
+    }
 
-    const user = firstData[0]['userid'];   
     const { data: secondData, error: secondError } = await supabase.from('hours').select(`
         uid, servicehours, leadershiphours, fellowshiphours
     `).eq('uid', user);

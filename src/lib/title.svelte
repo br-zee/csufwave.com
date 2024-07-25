@@ -6,7 +6,6 @@
 
     function nextImg() {
         scroll += gallery.offsetWidth;
-        console.log(gallery.offsetWidth)
         if (scroll >= gallery.scrollWidth-(gallery.offsetWidth/2)) { 
             gallery.scrollLeft -= gallery.scrollWidth;
             scroll = 0;
