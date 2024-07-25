@@ -10,7 +10,7 @@ import nodemailer from 'nodemailer';
 //     },
 // });
 
-export const transporter = nodemailer.createTransport({
+export const transporter = await nodemailer.createTransport({
     host: "smtp.resend.com",
     port: 465,
     secure: true,
