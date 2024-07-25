@@ -69,43 +69,8 @@ export const actions = {
         const { error } = await supabase.from('users').update({ uuid: id }).eq('email', email);
         if (error) { return error; }
 
-        const info = await transporter.sendMail({
-            from: '"CSUF W.A.V.E. WebTech" <tech@csufwave.com>',
-            to: email,
-            subject: "Password Reset Request",
-            html: 
-            `
-            <div style="display: flex; flex-wrap: wrap; width: 100%;">
-                <div style="margin: auto; width: 400px; padding: 15px; background: rgb(227,241,254); border: 3px solid rgb(190,224,253);">
-                    <div style="margin: 20px 147px;"><img src="cid:csuf.wave.tech@gmail.com" style="max-width: 100px;"/></div>
-                    <p style="text-align: center; max-width: 300px; margin: auto;">
-                        You are seeing this email because you recently requested to change your password for user 
-                        <br />  
-                        <b style="font-size: 1.1rem;">${user}</b>
-                    </p> 
-                    <br />
-                    <p style="font-size: 1.2rem; text-align: center; margin: 0;">
-                        <b>Click this link to reset your password:</b>
-                    </p> 
-                    <br />
-                    <a href="https://csufwave.com/profile/reset_password?id=${id}" style="font-size: 1.2rem; margin: 20px 125px;">
-                        <button style="margin: 10px 0; padding: 10px 25px; background: white; border: none;">Reset password</button>
-                    </a> 
-                    <br />
-                </div>
-            </div>
-            `,
-            attachments: [{
-                filename: 'favicon.png',
-                path: './static/favicon.png',
-                cid: 'csuf.wave.tech@gmail.com'
-            }],
-        }).then(() => {
-            // console.log("email sent");
-        }).catch(err => {
-            console.error(err);
-        });
-        return { emailSent: true }
+        const info = sendEmail();        
+        return { emailSent: true, emailInfo: info }
     }
 };
 
@@ -137,6 +102,49 @@ async function findEmail(email) {
     return {
         users: data ?? [],
     };
+}
+
+async function sendEmail() {
+
+    try {
+        const info = await transporter.sendMail({
+            from: '"CSUF W.A.V.E. WebTech" <tech@csufwave.com>',
+            to: email,
+            subject: "Password Reset Request",
+            html: 
+            `
+            <div style="display: flex; flex-wrap: wrap; width: 100%;">
+                <div style="margin: auto; width: 400px; padding: 15px; background: rgb(227,241,254); border: 3px solid rgb(190,224,253);">
+                    <div style="margin: 20px 147px;"><img src="cid:csuf.wave.tech@gmail.com" style="max-width: 100px;"/></div>
+                    <p style="text-align: center; max-width: 300px; margin: auto;">
+                        You are seeing this email because you recently requested to change your password for user 
+                        <br />  
+                        <b style="font-size: 1.1rem;">${user}</b>
+                    </p> 
+                    <br />
+                    <p style="font-size: 1.2rem; text-align: center; margin: 0;">
+                        <b>Click this link to reset your password:</b>
+                    </p> 
+                    <br />
+                    <a href="https://csufwave.com/profile/reset_password?id=${id}" style="font-size: 1.2rem; margin: 20px 125px;">
+                        <button style="margin: 10px 0; padding: 10px 25px; background: white; border: none;">Reset password</button>
+                    </a> 
+                    <br />
+                </div>
+            </div>
+            `,
+            attachments: [{
+                filename: 'favicon.png',
+                path: './static/favicon.png',
+                cid: 'tech@csufwave.com'
+            }],
+        })
+        console.log('Email sent', info.messageId);
+    }
+    catch(err) {
+        console.error(err);
+    }
+    return info;
 }
 
 
