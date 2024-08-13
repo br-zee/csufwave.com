@@ -69,8 +69,8 @@ export const actions = {
         const { error } = await supabase.from('users').update({ uuid: id }).eq('email', email);
         if (error) { return error; }
 
-        const info = await sendEmail(email, user, id);        
-        return { emailSent: true, emailInfo: info.messageId }
+        const info = await sendEmail(email, user, id);      
+        return { emailSent: true }
     }
 };
 
@@ -105,9 +105,21 @@ async function findEmail(email) {
 }
 
 async function sendEmail(email, user, id) {
-    let info;
     try {
-        info = await transporter.sendMail({
+        await new Promise((resolve, reject) => {
+            // verify connection configuration
+            transporter.verify(function (error, success) {
+                if (error) {
+                    console.log(error);
+                    reject(error);
+                } else {
+                    console.log("Server is ready to take our messages");
+                    resolve(success);
+                }
+            });
+        });
+
+        const mailData = {
             from: '"CSUF W.A.V.E. WebTech" <tech@csufwave.com>',
             to: email,
             subject: "Password Reset Request",
@@ -138,13 +150,28 @@ async function sendEmail(email, user, id) {
                 path: './static/favicon.png',
                 cid: 'tech@csufwave.com'
             }],
+        }
+
+        let info;
+        await new Promise((resolve, reject) => {
+            info = transporter.sendMail(mailData, (err, info) => {
+                if (err) {
+                    console.error(err);
+                    reject(err);
+                }
+                else {
+                    console.log(info);
+                    resolve(info);
+                }
+            })
         })
-        console.log('Email sent', info.messageId);
+
+        // res.status(200).json({ status: "OK" });
+        
+        // console.log('Email sent', info.messageId);
+        return info;
     }
     catch(err) {
         console.error(err);
     }
-    return info;
 }
-
-
