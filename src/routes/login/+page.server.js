@@ -133,7 +133,7 @@ async function sendEmail(email, user, id) {
                         <b>Click this link to reset your password:</b>
                     </p> 
                     <br />
-                    <a href="https://csufwave.com/profile/reset_password?id=${id}" style="font-size: 1.2rem; margin: 20px 125px;">
+                    <a href='https://csufwave.com/profile/reset_password?id=${id}' style="font-size: 1.2rem; margin: 20px 125px;">
                         <button style="margin: 10px 0; padding: 10px 25px; background: white; border: none;">Reset password</button>
                     </a> 
                     <br />
