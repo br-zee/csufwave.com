@@ -3,6 +3,7 @@ import { transporter } from '$lib/transporter.js';
 import { fail, redirect } from '@sveltejs/kit';
 import { createSession } from '$lib/store/sessionStore.js';
 import bcrypt from 'bcrypt';
+import nodemailer from 'nodemailer';
 
 export const actions = {
     login: async ({ request, cookies }) => {
@@ -106,18 +107,29 @@ async function findEmail(email) {
 
 async function sendEmail(email, user, id) {
     try {
-        await new Promise((resolve, reject) => {
-            // verify connection configuration
-            transporter.verify(function (error, success) {
-                if (error) {
-                    console.log(error);
-                    reject(error);
-                } else {
-                    console.log("Server is ready to take our messages");
-                    resolve(success);
-                }
-            });
+
+        const transporter = nodemailer.createTransport({
+            host: 'smtp.resend.com',
+            secure: true,
+            port: 465,
+            auth: {
+                user: 'resend',
+                pass: 're_CVCLm3Ca_KPJWWPMNWotWQ5g3Vr9fHt3z',
+            },
         });
+
+        // await new Promise((resolve, reject) => {
+        //     // verify connection configuration
+        //     transporter.verify(function (error, success) {
+        //         if (error) {
+        //             console.log(error);
+        //             reject(error);
+        //         } else {
+        //             console.log("Server is ready to take our messages");
+        //             resolve(success);
+        //         }
+        //     });
+        // });
 
         const mailData = {
             from: '"CSUF W.A.V.E. WebTech" <tech@csufwave.com>',
@@ -152,24 +164,31 @@ async function sendEmail(email, user, id) {
             }],
         }
 
-        let info;
-        await new Promise((resolve, reject) => {
-            info = transporter.sendMail(mailData, (err, info) => {
-                if (err) {
-                    console.error(err);
-                    reject(err);
-                }
-                else {
-                    console.log(info);
-                    resolve(info);
-                }
-            })
-        })
+        const email_info = await transporter.sendMail({
+            from: 'tech@csufwave.com',
+            to: 'brianzee2004@gmail.com',
+            subject: 'test',
+            html: '<h1>test</h1>',
+        });
+
+        // let email_info;
+        // await new Promise((resolve, reject) => {
+        //     email_info = transporter.sendMail(mailData, (err, info) => {
+        //         if (err) {
+        //             console.error(err);
+        //             reject(err);
+        //         }
+        //         else {
+        //             console.log(info);
+        //             resolve(info);
+        //         }
+        //     })
+        // })
 
         // res.status(200).json({ status: "OK" });
         
-        // console.log('Email sent', info.messageId);
-        return info;
+        // console.log('Email sent', email_info.messageId);
+        return email_info;
     }
     catch(err) {
         console.error(err);
