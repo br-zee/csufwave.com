@@ -146,11 +146,11 @@ async function sendEmail(email, user, id) {
             to: email,
             subject: 'Password Reset Request',
             html: mailData,
-            attachments: [{
-                filename: 'favicon.png',
-                path: './static/favicon.png',
-                cid: 'tech@csufwave.com'
-            }],
+            // attachments: [{
+            //     filename: 'favicon.png',
+            //     path: './static/favicon.png',
+            //     cid: 'tech@csufwave.com'
+            // }],
         });
 
         console.log('Email sent', email_info.messageId);
