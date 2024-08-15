@@ -4,17 +4,17 @@ import { createSession } from '$lib/store/sessionStore.js';
 
 import bcrypt from "bcrypt";
 
-let resetId;
+// let resetId;
 
-export function load({ url }) {
-    resetId = url.searchParams.get('id');
-    // if (resetId == null) { throw redirect(303, '/') }
+// export function load({ url }) {
+//     // resetId = url.searchParams.get('id');
+//     // if (resetId == null) { throw redirect(303, '/') }
 
-    // const { data, error } = await supabase.from('users').select('pass').eq('uuid', resetId);
-    // if (error) { return error; }
-    // if (data.length < 1) { throw redirect(303, '/'); }
+//     // const { data, error } = await supabase.from('users').select('pass').eq('uuid', resetId);
+//     // if (error) { return error; }
+//     // if (data.length < 1) { throw redirect(303, '/'); }
 
-}
+// }
 
 export const actions = {
     password_reset: async ({ request, cookies }) => {
