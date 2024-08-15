@@ -1,9 +1,8 @@
 <script>
     import { enhance } from '$app/forms';
-    import { onMount } from 'svelte';
     
     export let form;
-    let new_pw, new_pw_confirm
+    let new_pw, new_pw_confirm;
 
     function reset() { 
         setTimeout(() => {
@@ -11,11 +10,6 @@
             new_pw_confirm.value = '';
         }, 1000);
     }
-
-    onMount(() => {
-        const resetId = url.searchParams.get('id');
-        console.log(resetId);
-    })
 </script>
 
 
