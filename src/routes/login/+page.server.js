@@ -118,24 +118,7 @@ async function sendEmail(email, user, id) {
             },
         });
 
-        // await new Promise((resolve, reject) => {
-        //     // verify connection configuration
-        //     transporter.verify(function (error, success) {
-        //         if (error) {
-        //             console.log(error);
-        //             reject(error);
-        //         } else {
-        //             console.log("Server is ready to take our messages");
-        //             resolve(success);
-        //         }
-        //     });
-        // });
-
-        const mailData = {
-            from: '"CSUF W.A.V.E. WebTech" <tech@csufwave.com>',
-            to: email,
-            subject: "Password Reset Request",
-            html: 
+        const mailData = 
             `
             <div style="display: flex; flex-wrap: wrap; width: 100%;">
                 <div style="margin: auto; width: 400px; padding: 15px; background: rgb(227,241,254); border: 3px solid rgb(190,224,253);">
@@ -156,38 +139,21 @@ async function sendEmail(email, user, id) {
                     <br />
                 </div>
             </div>
-            `,
+            `;
+
+        const email_info = await transporter.sendMail({
+            from: '"CSUF W.A.V.E. WebTech" <tech@csufwave.com>',
+            to: email,
+            subject: 'Password Reset Request',
+            html: mailData,
             attachments: [{
                 filename: 'favicon.png',
                 path: './static/favicon.png',
                 cid: 'tech@csufwave.com'
             }],
-        }
-
-        const email_info = await transporter.sendMail({
-            from: 'tech@csufwave.com',
-            to: 'brianzee2004@gmail.com',
-            subject: 'test',
-            html: '<h1>test</h1>',
         });
 
-        // let email_info;
-        // await new Promise((resolve, reject) => {
-        //     email_info = transporter.sendMail(mailData, (err, info) => {
-        //         if (err) {
-        //             console.error(err);
-        //             reject(err);
-        //         }
-        //         else {
-        //             console.log(info);
-        //             resolve(info);
-        //         }
-        //     })
-        // })
-
-        // res.status(200).json({ status: "OK" });
-        
-        // console.log('Email sent', email_info.messageId);
+        console.log('Email sent', email_info.messageId);
         return email_info;
     }
     catch(err) {
