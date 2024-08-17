@@ -1,8 +1,9 @@
 import { supabase } from '$lib/supabaseClient.js';
-import { transporter } from '$lib/transporter.js';
 import { fail, redirect } from '@sveltejs/kit';
 import { createSession } from '$lib/store/sessionStore.js';
 import bcrypt from 'bcrypt';
+
+// import { transporter } from '$lib/transporter.js';
 import nodemailer from 'nodemailer';
 
 export const actions = {
@@ -133,7 +134,7 @@ async function sendEmail(email, user, id) {
                         <b>Click this link to reset your password:</b>
                     </p> 
                     <br />
-                    <a href='https://csufwave.com/profile/reset_password?id=${id}' style="font-size: 1.2rem; margin: 20px 125px;">
+                    <a href='https://csufwave.com/reset_password?id=${id}' style="font-size: 1.2rem; margin: 20px 125px;">
                         <button style="margin: 10px 0; padding: 10px 25px; background: white; border: none;">Reset password</button>
                     </a> 
                     <br />
