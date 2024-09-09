@@ -13,12 +13,12 @@
                 <img src="../temp_banner.png" alt="temporary_banner">
             </div>
             <div class="text">
-                <h2 style="margin:5px;">3rd Summer General Meeting</h2>
+                <h2 style="margin:5px;">1st Fall General Meeting</h2>
                 <div class="body-text">
-                    <p>🗺️ Where: 🖥️ Zoom (Link on FB!)</p>
-                    <p>🗓️ When: Wednesday, August 7th at 5:00 PM!</p>
-                    <p>📜 Theme: TBD</p>
-                    <p>🍽️ Aftersocial: N/A</p>
+                    <p>🗺️ Where: TSU Alvarado</p>
+                    <p>🗓️ When: Wednesday, September 11th at 6:00 PM!</p>
+                    <p>📜 Theme: Disney</p>
+                    <p>🍽️ Aftersocial: Wingstop 🍗 </p>
                 </div>
             </div>
         </div>

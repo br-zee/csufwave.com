@@ -1,26 +1,34 @@
 <script>
     import Counter from 'svelte-counter';
-    export let data;
+    import { requirements } from '$lib/store/rankRequirements.js';
+    export let data
+    let service_popup = false, leader_popup = false, fellow_popup = false;
+    let x, y, top, side;
+
+    function coordinate(event) {
+        setTimeout(() => {
+            x = event.pageX - 80; 
+            y = event.pageY - 200;
+            top = y + 'px'; 
+            side = x + 'px';  
+        }, 20) 
+    }
 
     let rank = 'placeholder';
-    const sHours = data.users[0]['servicehours'];
-    const lHours = data.users[0]['leadershiphours'];
-    const fHours = data.users[0]['fellowshiphours'];
-
-    // UPDATE TO CURRENT MVP REQUIREMENTS
-    const requirements = [
-        [0, 0, 0, 'rookie'],     // Rookie
-        [1, 1, 1, 'all_star'],   // All Star
-        [2, 2, 2, 'champion'],   // Champion
-        [3, 3, 3, 'master'],     // Master
-        [4, 4, 4, 'legend']      // Legend
-    ]
+    const sHours = data.users[0]['servicehours'], lHours = data.users[0]['leadershiphours'], fHours = data.users[0]['fellowshiphours'];
+    let sHoursRemaining, lHoursRemaining, fHoursRemaining, nextRank;
 
     for (let i=0; i<requirements.length; i++) {
         if (sHours >= requirements[i][0] && lHours >= requirements[i][1] && fHours >= requirements[i][2]) {
             rank = requirements[i][3];
         }
-        else { break; }
+        else { 
+            sHoursRemaining = requirements[i][0] - sHours;
+            lHoursRemaining = requirements[i][1] - lHours;
+            fHoursRemaining = requirements[i][2] - fHours;
+            nextRank = requirements[i][3].charAt(0).toUpperCase() + requirements[i][3].substring(1);
+            break; 
+        }
     }
 
     export let hourCounter = {
@@ -30,28 +38,73 @@
     }
 
 </script>
-<div class="semi-circle">
+
+{#if service_popup}
+    <div class="tenant-popup-info">
+        <h1 class="body-text" style="position: relative; top: {top}; left: {side}">
+            {sHoursRemaining} hours left until: <br />
+            <p class="heading-text" style="text-align: center; margin:0;"><b>{nextRank}</b></p>
+        </h1>
+    </div>
+{/if}
+{#if leader_popup}
+    <div class="tenant-popup-info">
+        <h1 class="body-text" style="position: relative; top: {top}; left: {side}">
+            {lHoursRemaining} hours left until: <br />
+            <p class="heading-text" style="text-align: center; margin:0;"><b>{nextRank}</b></p>
+        </h1>
+    </div>
+{/if}
+{#if fellow_popup}
+    <div class="tenant-popup-info">
+        <h1 class="body-text" style="position: relative; top: {top}; left: {side}">
+            {fHoursRemaining} hours left until: <br />
+            <p class="heading-text" style="text-align: center; margin:0;"><b>{nextRank}</b></p>
+        </h1>
+    </div>
+{/if}
+<!-- <pre>
+    x: {x}
+    y: {y}
+    top: {top}
+    side: {side}
+</pre> -->
+
+<div class="semi-circle" >
     <div class="user-welcome">
         <div class="user-welcome-box">
             <h1 class="heading-text" style="margin: 0;">Hello, {data.fName}!</h1>
             <p class="body-text" style="margin-block: 3px 0;"><b>Here are your hours for this term:</b></p>
-            <p class="hover-info body-text" style="margin-top: 0;">(Hover for more info)</p>
+            <p class="hover-info body-text" style="margin: 0;">(Hover over each circle for more info)</p>
+            <p class="hover-info body-text" style="margin-top: 2px; text-align: center; font-size: 0.7rem;">!= Decimals are currently not displaying correctly =!</p>
         </div>
     </div>
+</div>
+<div class="semi-circle-items">
+
     <div class="user-stats">
-        <div class="circle service-circle">
+        <!-- svelte-ignore a11y-no-static-element-interactions -->
+        <div class="circle service-circle" on:mouseenter={()=>{service_popup = !service_popup}}
+                                            on:mouseleave={()=>{service_popup = !service_popup}}
+                                            on:mousemove={ coordinate }>
             <Counter values={hourCounter} duration = "1000" random="false" minspeed = "0" let:counterResult>
                 <h1 class="heading-text">{counterResult.servHours}</h1>
                 <p class="body-text">Service</p>
-            </Counter>
+            </Counter>     
         </div>
-        <div class="circle leadership-circle">
+        <!-- svelte-ignore a11y-no-static-element-interactions -->
+        <div class="circle leadership-circle" on:mouseenter={()=>{leader_popup = !leader_popup}}
+                                                on:mouseleave={()=>{leader_popup = !leader_popup}}
+                                                on:mousemove={ coordinate }>
             <Counter values={hourCounter} duration = "1000" random="false" minspeed = "0" let:counterResult>
                 <h1 class="heading-text">{counterResult.leadHours}</h1>
                 <p class="body-text">Leadership</p>
             </Counter>
         </div>
-        <div class="circle fellowship-circle">
+        <!-- svelte-ignore a11y-no-static-element-interactions -->
+        <div class="circle fellowship-circle" on:mouseenter={()=>{fellow_popup = !fellow_popup}}
+                                                on:mouseleave={()=>{fellow_popup = !fellow_popup}}
+                                                on:mousemove={ coordinate }>
             <Counter values={hourCounter} duration = "1000" random="false" minspeed = "0" let:counterResult>
                 <h1 class="heading-text">{counterResult.fellHours}</h1>
                 <p class="body-text">Fellowship</p>
@@ -86,6 +139,15 @@
         z-index: -1;
         right: 25%;
         border-bottom: 10px solid #A4C9E9;
+        overflow-x: hidden;
+    }
+    .semi-circle-items {
+        width: 100%;
+        position: relative;
+        bottom: 380px;
+        margin-bottom: -370px;
+        /* background: red; */
+        overflow-x: hidden;
     }
     .body-text {
         font-size: 1rem;
@@ -117,12 +179,11 @@
         display: flex;
         justify-content: center;
         gap: 20px;
-        width: 65%;
-        margin: auto;
+        width: 95%;
+        margin: 30px auto auto auto;
         position: relative;
         text-align: center;
         padding-bottom: 30px;
-        top: 420px;
     }
 
     .circle {
@@ -144,6 +205,17 @@
     .service-circle {  
         margin-top: 0;
     }
+    .tenant-popup-info {
+        position: absolute;
+        z-index: 1;
+    }
+    .tenant-popup-info h1 {
+        background: rgba(255,255,255,0.6);
+        padding: 5px 10px;
+        border-radius: 15px;
+        border-block: 1.5px solid rgba(164,201,233,0.8);
+    }
+
     .leadership-circle {
         margin-top: 30px;
     }
@@ -202,8 +274,8 @@
             justify-content: center;
         }
         .user-stats {
+            margin: 20px auto auto auto;
             gap: 100px;
-            top: 400px;
         }
         .circle {
             width: 200px;

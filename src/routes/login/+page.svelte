@@ -174,7 +174,8 @@
         border: 2px outset rgb(150, 150, 150);
         cursor: pointer;
         box-shadow: 1px 1px 1px 0.5px rgb(30, 30, 30);
-        font-size: 0.8rem;
+        font-size: 0.7rem;
+        background-color: rgb(237, 235, 235);
     }
 
     .box {
@@ -226,6 +227,7 @@
         cursor: pointer;
         box-shadow: 1px 1px 1px 0.5px rgb(30, 30, 30);
         font-size: 1rem;
+        background-color: rgb(237, 235, 235);
     }
     .submit:hover {
         background: #e0dcdc;

@@ -62,10 +62,10 @@
         margin-right: 40px;
     }
     .body-text {
-        font-size: 0.9rem;
+        font-size: 0.8rem;
     }
     .login-icon {
-        width: 25px;
+        width: 20px;
     }
     .login-top {
         width: 100%;
