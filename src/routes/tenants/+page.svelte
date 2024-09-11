@@ -1,6 +1,7 @@
 <script>
     // import { navigating } from '$app/stores';
     import Counter from 'svelte-counter';
+    export let data;
 
     var zoomIn1 = false, zoomIn2 = false, zoomIn3 = false, zoomIn4 = false;
     var zoomOut1 = false, zoomOut2 = false, zoomOut3 = false, zoomOut4 = false;
@@ -8,10 +9,10 @@
     var textShrink1 = false, textShrink2 = false, textShrink3 = false, textShrink4 = false;
 
     export let hourCounter = {
-        'servHours': 7000000000,
-        'leadHours': 120,
-        'fellHours': 200,
-        'philAmnt': 300
+        'servHours': data['hours']['0']['sHours'],
+        'leadHours': data['hours']['1']['lHours'],
+        'fellHours': data['hours']['2']['fHours'],
+        'philAmnt': NaN
     }
 
     // var servHours, leadHours, fellHours, philHours;

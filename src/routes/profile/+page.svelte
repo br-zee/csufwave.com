@@ -1,7 +1,7 @@
 <script>
     import Counter from 'svelte-counter';
     import { requirements } from '$lib/store/rankRequirements.js';
-    export let data
+    export let data;
     let service_popup = false, leader_popup = false, fellow_popup = false;
     let x, y, top, side;
 

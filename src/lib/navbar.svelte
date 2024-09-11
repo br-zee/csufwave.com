@@ -37,8 +37,8 @@
                     <a href="/tenants">Tenants<span class="material-symbols-outlined">arrow_drop_down</span></a>
                     <ul class="tenants-dropdown dropdown-content" id="animate-dropdown">
                         <li><a href="/service">Service</a></li>
-                        <li><a href="/fellowship">Fellowship</a></li>
                         <li><a href="/leadership">Leadership</a></li>
+                        <li><a href="/fellowship">Fellowship</a></li>
                         <li><a href="/philanthropy">Philanthropy</a></li>
                     </ul>
                 </li>
@@ -74,8 +74,8 @@
                 </li>
                 <div class="body-text">
                     <li><a href="/service">Service</a></li>
-                    <li><a href="/fellowship">Fellowship</a></li>
                     <li><a href="/leadership">Leadership</a></li>
+                    <li><a href="/fellowship">Fellowship</a></li>
                     <li><a href="/philanthropy">Philanthropy</a></li>
                 </div>
                 <li><a href="/calendar">Calendar</a></li> 

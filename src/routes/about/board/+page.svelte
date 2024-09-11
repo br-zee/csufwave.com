@@ -1,8 +1,9 @@
 <script>
-
+    const d = new Date();
+    const yr = d.getFullYear();
 </script>
 
-<span class="heading-text box" style="padding-top: 10px; text-align:center;"><h1>2023-2024 WAVE Board</h1></span>
+<span class="heading-text box" style="padding-top: 10px; text-align:center;"><h1>{yr}-{yr+1} WAVE Board</h1></span>
 
 
 <style>
