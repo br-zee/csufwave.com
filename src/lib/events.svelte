@@ -17,8 +17,8 @@
                 <div class="body-text">
                     <p>🗺️ Where: TSU Alvarado</p>
                     <p>🗓️ When: Wednesday, October 23rd at 6:00 PM!</p>
-                    <p>📜 Theme: </p>
-                    <p>🍽️ Aftersocial:  </p>
+                    <p>📜 Theme: Mafia</p>
+                    <p>🍽️ Aftersocial: Banana Bay + Tastea</p>
                 </div>
             </div>
         </div>
