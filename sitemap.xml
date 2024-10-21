@@ -1,67 +1,63 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset
-      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-<!-- created with Free Online Sitemap Generator www.xml-sitemaps.com -->
-
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+<!--  created with Free Online Sitemap Generator www.xml-sitemaps.com  -->
 <url>
-  <loc>https://www.csufwave.com/</loc>
-  <lastmod>2024-07-02T02:04:40+00:00</lastmod>
-  <priority>1.00</priority>
+<loc>https://www.csufwave.com/</loc>
+<lastmod>2024-10-17T04:33:42+00:00</lastmod>
+<priority>1.00</priority>
 </url>
 <url>
-  <loc>https://www.csufwave.com/login</loc>
-  <lastmod>2024-07-02T02:04:40+00:00</lastmod>
-  <priority>0.80</priority>
+<loc>https://www.csufwave.com/login</loc>
+<lastmod>2024-10-17T04:33:42+00:00</lastmod>
+<priority>0.80</priority>
 </url>
 <url>
-  <loc>https://www.csufwave.com/about</loc>
-  <lastmod>2024-07-02T02:04:40+00:00</lastmod>
-  <priority>0.80</priority>
+<loc>https://www.csufwave.com/about</loc>
+<lastmod>2024-10-17T04:33:42+00:00</lastmod>
+<priority>0.80</priority>
 </url>
 <url>
-  <loc>https://www.csufwave.com/board</loc>
-  <lastmod>2024-07-02T02:04:40+00:00</lastmod>
-  <priority>0.80</priority>
+<loc>https://www.csufwave.com/about/board</loc>
+<lastmod>2024-10-17T04:33:42+00:00</lastmod>
+<priority>0.80</priority>
 </url>
 <url>
-  <loc>https://www.csufwave.com/tenants</loc>
-  <lastmod>2024-07-02T02:04:40+00:00</lastmod>
-  <priority>0.80</priority>
+<loc>https://www.csufwave.com/about/club-history</loc>
+<lastmod>2024-10-17T04:33:42+00:00</lastmod>
+<priority>0.80</priority>
 </url>
 <url>
-  <loc>https://www.csufwave.com/service</loc>
-  <lastmod>2024-07-02T02:04:40+00:00</lastmod>
-  <priority>0.80</priority>
+<loc>https://www.csufwave.com/tenants</loc>
+<lastmod>2024-10-17T04:33:42+00:00</lastmod>
+<priority>0.80</priority>
 </url>
 <url>
-  <loc>https://www.csufwave.com/fellowship</loc>
-  <lastmod>2024-07-02T02:04:40+00:00</lastmod>
-  <priority>0.80</priority>
+<loc>https://www.csufwave.com/service</loc>
+<lastmod>2024-10-17T04:33:42+00:00</lastmod>
+<priority>0.80</priority>
 </url>
 <url>
-  <loc>https://www.csufwave.com/leadership</loc>
-  <lastmod>2024-07-02T02:04:40+00:00</lastmod>
-  <priority>0.80</priority>
+<loc>https://www.csufwave.com/leadership</loc>
+<lastmod>2024-10-17T04:33:42+00:00</lastmod>
+<priority>0.80</priority>
 </url>
 <url>
-  <loc>https://www.csufwave.com/philanthropy</loc>
-  <lastmod>2024-07-02T02:04:40+00:00</lastmod>
-  <priority>0.80</priority>
+<loc>https://www.csufwave.com/fellowship</loc>
+<lastmod>2024-10-17T04:33:42+00:00</lastmod>
+<priority>0.80</priority>
 </url>
 <url>
-  <loc>https://www.csufwave.com/calendar</loc>
-  <lastmod>2024-07-02T02:04:40+00:00</lastmod>
-  <priority>0.80</priority>
+<loc>https://www.csufwave.com/philanthropy</loc>
+<lastmod>2024-10-17T04:33:42+00:00</lastmod>
+<priority>0.80</priority>
 </url>
 <url>
-  <loc>https://www.csufwave.com/contact</loc>
-  <lastmod>2024-07-02T02:04:40+00:00</lastmod>
-  <priority>0.80</priority>
+<loc>https://www.csufwave.com/calendar</loc>
+<lastmod>2024-10-17T04:33:42+00:00</lastmod>
+<priority>0.80</priority>
 </url>
-
-
+<url>
+<loc>https://www.csufwave.com/contact</loc>
+<lastmod>2024-10-17T04:33:42+00:00</lastmod>
+<priority>0.80</priority>
+</url>
 </urlset>
