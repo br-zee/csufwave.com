@@ -119,11 +119,11 @@ async function sendEmail(email, user, id) {
             },
         });
 
+        // <center> <img src="https://drive.usercontent.google.com/download?id=19eHwLHXMf3fgehPZTQWot_69ORvg4Dum" alt="csuf_wave_logo.png" class="center" style="width: 100px; height: 100px;" /> </center>
         const mailData = 
             `
             <div style="display: flex; flex-wrap: wrap; width: 100%;">
                 <div style="margin: auto; width: 400px; padding: 15px; background: rgb(227,241,254); border: 3px solid rgb(190,224,253);">
-                    <center> <img src="cid:csufwave_tech@csufwave.com" alt="csuf_wave_logo.png" class="center" style="width: 100px; height: 100px;" /> </center>
                     <p style="text-align: center; max-width: 300px; margin: auto;">
                         You are seeing this email because you recently requested to change your password for user 
                         <br />  
@@ -148,17 +148,17 @@ async function sendEmail(email, user, id) {
             `;
 
         const email_info = await transporter.sendMail({
-            from: '"CSUF W.A.V.E. WebTech" <tech@csufwave.com>',
+            from: '"CSUF WAVE WebTech" <tech@csufwave.com>',
             to: email,
             subject: 'Password Reset Request',
             html: mailData,
-            attachments: [
-                {
-                filename: 'favicon.png',
-                path: './static/favicon.png',
-                cid: 'csufwave_tech@csufwave.com',
-                }
-            ],
+            // attachments: [
+            //     {
+            //     filename: 'favicon.png',
+            //     path: './static/favicon.png',
+            //     cid: 'csufwave_tech@csufwave.com',
+            //     }
+            // ],
         });
 
         console.log('Email sent', email_info.messageId);
