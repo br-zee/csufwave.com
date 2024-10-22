@@ -81,7 +81,7 @@ export let form, data;
     }
     form button {
         width: 15vw;
-        height: 25px;
+        height: 30px;
         margin-top: 10px;
     }
 
@@ -113,17 +113,17 @@ export let form, data;
         
     }
     .back-button {
-        width: 15vw;
-        height: 30px;
+        width: 20vw;
+        height: 35px;
     }
 
     button {
         cursor: pointer;
-        border: 1.3px solid #40a2ed;
+        border: 1.3px solid #58b7ff;
         border-radius: 5px;
-        background: #CFE9FD;
+        background: #e2f3ff;
     }
     button:hover {
-        background: #a8c8e0;
+        background: #cbe9ff;
     }
 </style>
