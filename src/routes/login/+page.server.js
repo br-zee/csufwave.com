@@ -122,28 +122,26 @@ async function sendEmail(email, user, id) {
         // <center> <img src="https://drive.usercontent.google.com/download?id=19eHwLHXMf3fgehPZTQWot_69ORvg4Dum" alt="csuf_wave_logo.png" class="center" style="width: 100px; height: 100px;" /> </center>
         const mailData = 
             `
-            <div style="display: flex; flex-wrap: wrap; width: 100%;">
-                <div style="margin: auto; width: 400px; padding: 15px; background: rgb(227,241,254); border: 3px solid rgb(190,224,253);">
-                    <p style="text-align: center; max-width: 300px; margin: auto;">
-                        You are seeing this email because you recently requested to change your password for user 
-                        <br />  
-                        <b style="font-size: 1.1rem;">${user}</b>
-                    </p> 
+            <div style="margin: auto; width: 400px; padding: 50px 15px 0 15px; background: rgb(227,241,254); border: 3px solid rgb(190,224,253);">
+                <p style="text-align: center; max-width: 300px; margin: auto;">
+                    You are seeing this email because you recently requested to change your password for user 
+                    <br />  
+                    <b style="font-size: 1.1rem;">${user}</b>
+                </p> 
 
-                    <br />
-                    <p style="font-size: 1.2rem; text-align: center; margin: 0;">
-                        <b>Click this link to reset your password:</b>
-                    </p> 
-                    <br />
+                <br />
+                <p style="font-size: 1.2rem; text-align: center; margin: 0;">
+                    <b>Click this link to reset your password:</b>
+                </p> 
+                <br />
 
-                    <center>
-                    <a href='https://csufwave.com/reset_password?id=${id}' style="font-size: 1.2rem;" align="center" class="center">
-                        <button style="margin: auto; padding: 10px 25px; background: white; border: none;">Reset password</button>
-                    </a> 
-                    </center>
+                <center>
+                <a href='https://csufwave.com/reset_password?id=${id}' style="font-size: 1.2rem;" align="center" class="center">
+                    <button style="margin: auto; padding: 10px 25px; background: white; border: none;">Reset password</button>
+                </a> 
+                </center>
 
-                    <br />
-                </div>
+                <br />
             </div>
             `;
 

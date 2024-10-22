@@ -282,19 +282,23 @@
             max-width: 700px; 
         }
         .box {
-            min-width: 300px;
+            /* min-width: 300px;
+            min-height: 380px; */
+            min-width: 5vw;
             min-height: 380px;
             display: block;
             margin: auto;
         }
         .text h1 {
-            font-size: 2.5rem;
+            /* font-size: 2.5rem; */
+            font-size: 3vw;
             }
         label {
             font-size: 1.1rem;
         }
         .type {
-            font-size: 0.8rem;
+            /* font-size: 0.8rem; */
+            font-size: 1vw;
         }
         /* .end {
             margin: 30px auto;
@@ -313,15 +317,15 @@
     /*Large Desktop*/
     @media screen and (min-width: 1500px) {
         .box {
-            max-width: 500px;
+            max-width: 450px;
             max-height: 500px;
-            min-height: 500px;
+            min-height: 450px;
         }
         #login-form {
             margin-inline: 75px;
         }
         .separate-box {
-            max-width: 1050px;
+            max-width: 950px;
         }
         .pass-reset {
             font-size: 1.5rem;
@@ -340,7 +344,7 @@
         }
         .faq-submit {
             height: 35px;
-            font-size: 0.9rem;
+            font-size: 0.8rem;
         }
     }
 </style>
