@@ -69,8 +69,8 @@
     flex-wrap: wrap;
 }
 .reset-password-form {
-    width: 30%;
-    max-width: 500px;
+    width: 80vw;
+    max-width: 400px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -78,7 +78,7 @@
 }
 .reset-password-form input {
     width: 100%;
-    margin-bottom: 10px;
+    margin-block: 5px 10px;
 
     border: 0px;
     /* border-bottom: 1.5px solid rgb(30, 30, 30); */
@@ -106,7 +106,7 @@ button:active {
     background: rgb(216, 212, 212);
 }
 .body-text {
-    font-size: 1.05rem;
+    font-size: 1.1rem;
 }
 .success, .fail-to-match {
     width: 90%;
@@ -119,5 +119,11 @@ button:active {
 }
 .success {
     background: rgb(117, 255, 117);
+}
+
+@media screen and (min-width: 960px) {
+    .body-text {
+        font-size: 1.05rem;
+    }
 }
 </style>
