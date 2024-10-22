@@ -3,7 +3,7 @@ import { enhance } from '$app/forms';
 export let form, data;    
 </script>
 
-<div class='box'>
+<div class='box body-text'>
     
     {#if data['emailChanged']}
     <div class="result notification-box">
@@ -11,7 +11,7 @@ export let form, data;
     </div>
     {/if}  
     
-    <a href="/profile"><button>Back</button></a>
+    <a href="/profile"><button class="back-button">Back</button></a>
     <div class="change_forms">
         <form method="POST" action="?/change_password" 
         use:enhance={({action}) => {
@@ -24,11 +24,12 @@ export let form, data;
             <label for="new_password_confirm">Confirm password</label>
             <input type="password" name="new_password_confirm" id="new_password_confirm">
             <button type="submit">Submit</button>
-            {#if form?.empty_input} <div class="result"><p>Password cannot be empty!</p></div> {/if}
-            {#if form?.do_not_match} <div class="result"><p>Password do not match!</p></div> {/if}
-            {#if form?.success} <div class="result"><p>Success! Password has been changed.</p></div> {/if}
+            {#if form?.empty_input} <div class="pw-result"><p>Password cannot be empty!</p></div> {/if}
+            {#if form?.do_not_match} <div class="pw-result"><p>Password do not match!</p></div> {/if}
+            {#if form?.success} <div class="pw-result"><p>Success! Password has been changed.</p></div> {/if}
         </form>
     </div>
+
     <div class="change_forms">
         <form method="POST" action="?/change_email" 
         use:enhance={({action}) => {
@@ -39,44 +40,66 @@ export let form, data;
             <label for="new_email">Change Email</label>
             <input type="email" name="new_email" id="new_email">
             <button type="submit">Submit</button>
-            {#if form?.blank} <div class="result">Email cannot be blank</div> {/if}
-            {#if form?.email_exists} <div class="result">User already exists with that email!</div> {/if}
-            {#if form?.email_sent} <div class="result"><p>Email confirmation has been sent! Check your new email's inbox</p></div> {/if}
+            {#if form?.blank} <div class="email-result">Email cannot be blank</div> {/if}
+            {#if form?.email_exists} <div class="email-result">User already exists with that email!</div> {/if}
+            {#if form?.email_sent} <div class="email-result"><p>Email confirmation has been sent! Check your new email's inbox</p></div> {/if}
         </form>
     </div>
 </div>
 
 <style>
     .box {
+        display: flex;
         flex-wrap: wrap;
+    }
+    .body-text {
+        font-size: 1.05rem;
     }
     .change_forms {
         display: flex;
         justify-content: center;
-        margin-block: 40px;
+        margin: 30px;
         width: 100%;
     }
     .change_forms form {
         display: flex;
         flex-direction: column;
+        align-items: center;
         gap: 5px;
         width: 30%;
+        position: relative;
     }
     form label {
         /* width: 80%; */
         margin: auto;
     }
     form input {
-        width: 50%;
-        margin: auto;
+        width: 30vw;
+        height: 18px;
+        border: 1px solid gray;
+        border-radius: 5px;
     }
     form button {
-        width: 30%;
-        margin: auto;
+        width: 15vw;
+        height: 25px;
+        margin-top: 10px;
     }
-    .result {
+
+
+    .pw-result, .email-result {
+        position: absolute;
         text-align: center;
+        color: red;
+        font-size: 0.9rem;
     }
+    .pw-result {
+        bottom: -45px;
+    }
+    .email-result {
+        bottom: -30px;
+    }
+
+
     .notification-box {
         position: absolute;
         top: 200px;
@@ -88,5 +111,19 @@ export let form, data;
         text-align: center;
         margin-block: 10px;
         
+    }
+    .back-button {
+        width: 15vw;
+        height: 30px;
+    }
+
+    button {
+        cursor: pointer;
+        border: 1.3px solid #40a2ed;
+        border-radius: 5px;
+        background: #CFE9FD;
+    }
+    button:hover {
+        background: #a8c8e0;
     }
 </style>
