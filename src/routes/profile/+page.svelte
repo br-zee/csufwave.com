@@ -16,18 +16,22 @@
 
     let rank = 'placeholder';
     const sHours = data.users[0]['servicehours'], lHours = data.users[0]['leadershiphours'], fHours = data.users[0]['fellowshiphours'];
-    let sHoursRemaining, lHoursRemaining, fHoursRemaining, nextRank;
+    
+    const servIndex = requirements.findIndex((rank) => rank[0] > sHours);
+    const leadIndex = requirements.findIndex((rank) => rank[1] > lHours);
+    const fellIndex = requirements.findIndex((rank) => rank[2] > fHours);
+
+    const sHoursRemaining = (requirements[servIndex][0] - sHours).toFixed(2);
+    const lHoursRemaining = (requirements[leadIndex][1] - lHours).toFixed(2);
+    const fHoursRemaining = (requirements[fellIndex][2] - fHours).toFixed(2);
+
+    const nextServRank = requirements[servIndex][3].charAt(0).toUpperCase() + requirements[servIndex][3].substring(1);
+    const nextLeadRank = requirements[leadIndex][3].charAt(0).toUpperCase() + requirements[leadIndex][3].substring(1);
+    const nextFellRank = requirements[fellIndex][3].charAt(0).toUpperCase() + requirements[fellIndex][3].substring(1);
 
     for (let i=0; i<requirements.length; i++) {
         if (sHours >= requirements[i][0] && lHours >= requirements[i][1] && fHours >= requirements[i][2]) {
             rank = requirements[i][3];
-        }
-        else { 
-            sHoursRemaining = requirements[i][0] - sHours;
-            lHoursRemaining = requirements[i][1] - lHours;
-            fHoursRemaining = requirements[i][2] - fHours;
-            nextRank = requirements[i][3].charAt(0).toUpperCase() + requirements[i][3].substring(1);
-            break; 
         }
     }
 
@@ -43,7 +47,7 @@
     <div class="tenant-popup-info">
         <h1 class="body-text" style="position: relative; top: {top}; left: {side}">
             {sHoursRemaining} hours left until: <br />
-            <p class="heading-text" style="text-align: center; margin:0;"><b>{nextRank}</b></p>
+            <p class="heading-text" style="text-align: center; margin:0;"><b>{nextServRank}</b></p>
         </h1>
     </div>
 {/if}
@@ -51,7 +55,7 @@
     <div class="tenant-popup-info">
         <h1 class="body-text" style="position: relative; top: {top}; left: {side}">
             {lHoursRemaining} hours left until: <br />
-            <p class="heading-text" style="text-align: center; margin:0;"><b>{nextRank}</b></p>
+            <p class="heading-text" style="text-align: center; margin:0;"><b>{nextLeadRank}</b></p>
         </h1>
     </div>
 {/if}
@@ -59,7 +63,7 @@
     <div class="tenant-popup-info">
         <h1 class="body-text" style="position: relative; top: {top}; left: {side}">
             {fHoursRemaining} hours left until: <br />
-            <p class="heading-text" style="text-align: center; margin:0;"><b>{nextRank}</b></p>
+            <p class="heading-text" style="text-align: center; margin:0;"><b>{nextFellRank}</b></p>
         </h1>
     </div>
 {/if}
@@ -73,7 +77,7 @@
 <div class="semi-circle" >
     <div class="user-welcome">
         <div class="user-welcome-box">
-            <h1 class="heading-text" style="margin: 0;">Hello, {data.fName}!</h1>
+            <h1 class="heading-text" style="margin: 0;">Hello, {data.fName.substring(0, 1).toUpperCase() + data.fName.substring(1)}!</h1>
             <p class="body-text" style="margin-block: 3px 0;"><b>Here are your hours for this term:</b></p>
             <p class="hover-info body-text" style="margin: 0;">(Hover over each circle for more info)</p>
             <p class="hover-info body-text" style="margin-top: 2px; text-align: center; font-size: 0.7rem;">!= Decimals are currently not displaying correctly =!</p>
@@ -240,7 +244,7 @@
     .rank {
         display: flex;
         justify-content: center;
-        width: 80%;
+        width: 95%;
         margin: auto;
         margin-block: -200px 75px;
     }
@@ -268,6 +272,7 @@
     @media screen and (min-width: 800px) {
         .rank {
             margin-block: -100px 75px;
+            width: 80%;
         }
         .links {
             flex-direction: row;
