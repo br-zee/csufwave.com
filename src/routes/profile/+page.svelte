@@ -25,9 +25,24 @@
     const lHoursRemaining = (requirements[leadIndex][1] - lHours).toFixed(2);
     const fHoursRemaining = (requirements[fellIndex][2] - fHours).toFixed(2);
 
-    const nextServRank = requirements[servIndex][3].charAt(0).toUpperCase() + requirements[servIndex][3].substring(1);
-    const nextLeadRank = requirements[leadIndex][3].charAt(0).toUpperCase() + requirements[leadIndex][3].substring(1);
-    const nextFellRank = requirements[fellIndex][3].charAt(0).toUpperCase() + requirements[fellIndex][3].substring(1);
+    let nextServRank, nextLeadRank, nextFellRank;
+    const rankIndexArr = [[servIndex, nextServRank], [leadIndex, nextLeadRank], [fellIndex, nextFellRank]];
+
+    nextServRank = getRankName(rankIndexArr[0]);
+    nextLeadRank = getRankName(rankIndexArr[1]);
+    nextFellRank = getRankName(rankIndexArr[2]);
+
+    function getRankName(rank) {
+        const rankName = requirements[rank[0]][3];
+        let nextRank = rank[1];
+
+        rankName == 'all_star' 
+        ? nextRank = rankName.charAt(0).toUpperCase() + rankName.substring(1,3) + ' ' + rankName.charAt(4).toUpperCase() + rankName.substring(5)
+        : nextRank = rankName.charAt(0).toUpperCase() + rankName.substring(1);
+
+        return nextRank;
+    }
+
 
     for (let i=0; i<requirements.length; i++) {
         if (sHours >= requirements[i][0] && lHours >= requirements[i][1] && fHours >= requirements[i][2]) {
