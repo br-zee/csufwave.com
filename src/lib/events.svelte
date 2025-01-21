@@ -8,7 +8,7 @@
         <span class="line-deco"></span>
         <h1>Upcoming Events</h1>
 
-        <div class="event">
+        <!-- <div class="event">
             <div class="image">
                 <img src="../temp_banner.png" alt="temporary_banner">
             </div>
@@ -21,7 +21,7 @@
                     <p>🍽️ Aftersocial: Love Letter Pizza & Chicken </p>
                 </div>
             </div>
-        </div>
+        </div> -->
 
         <!-- <div class="event">
             <div class="image"></div>
