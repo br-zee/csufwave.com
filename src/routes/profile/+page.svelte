@@ -137,7 +137,7 @@
 </div>
 
 <div class="links">
-    <a href="./profile/options"><button class="body-text">Options</button></a>
+    <a href="profile/options"><button class="body-text">Options</button></a>
     {#if data.isAdmin}
     <a href="https://docs.google.com/spreadsheets/d/12wW-iePHHbSqmNNu1c0b2GjHSoaSPkR7eQuRTAuKVX8" target="_blank">
         <button class="body-text">Admin</button>
