@@ -13,7 +13,7 @@
                 <img src="../temp_banner.png" alt="temporary_banner">
             </div>
             <div class="text">
-                <h2 style="margin:5px;">5th Fall General Meeting</h2>
+                <h2 style="margin:5px;">0th Fall General Meeting</h2>
                 <div class="body-text">
                     <p>🗺️ Where: TSU Alvarado</p>
                     <p>🗓️ When: Wednesday, November 6th at 6:00 PM!</p>
