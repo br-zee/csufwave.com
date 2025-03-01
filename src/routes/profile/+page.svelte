@@ -17,9 +17,21 @@
     let rank = 'placeholder';
     const sHours = data.users[0]['servicehours'], lHours = data.users[0]['leadershiphours'], fHours = data.users[0]['fellowshiphours'];
     
-    const servIndex = requirements.findIndex((rank) => rank[0] > sHours);
-    const leadIndex = requirements.findIndex((rank) => rank[1] > lHours);
-    const fellIndex = requirements.findIndex((rank) => rank[2] > fHours);
+    let servIndex = requirements.findIndex((rank) => rank[0] > sHours);
+    if (servIndex === -1) {
+        servIndex = requirements.length-1;
+    }
+
+    let leadIndex = requirements.findIndex((rank) => rank[1] > lHours);
+    if (leadIndex === -1) {
+        leadIndex = requirements.length-1;
+    }
+
+    let fellIndex = requirements.findIndex((rank) => rank[2] > fHours);
+    if (fellIndex === -1) {
+        fellIndex = requirements.length-1;
+        console.log(fellIndex);
+    }
 
     const sHoursRemaining = (requirements[servIndex][0] - sHours).toFixed(2);
     const lHoursRemaining = (requirements[leadIndex][1] - lHours).toFixed(2);
@@ -56,12 +68,25 @@
         'fellHours': fHours,
     }
 
+    let servicePopupMsg = determinePopupMsg(sHoursRemaining);
+    let leaderPopupMsg = determinePopupMsg(lHoursRemaining);
+    let fellPopupMsg = determinePopupMsg(fHoursRemaining);
+
+    function determinePopupMsg(hoursRemaining) {
+        if (hoursRemaining <= 0) {
+            return 'You have hit the highest level!';
+        } else {
+            return `${hoursRemaining} hours left until:`
+        }
+    }
+    
+
 </script>
 
 {#if service_popup}
     <div class="tenant-popup-info">
         <h1 class="body-text" style="position: relative; top: {top}; left: {side}">
-            {sHoursRemaining} hours left until: <br />
+            {servicePopupMsg} <br />
             <p class="heading-text" style="text-align: center; margin:0;"><b>{nextServRank}</b></p>
         </h1>
     </div>
@@ -69,7 +94,7 @@
 {#if leader_popup}
     <div class="tenant-popup-info">
         <h1 class="body-text" style="position: relative; top: {top}; left: {side}">
-            {lHoursRemaining} hours left until: <br />
+            {leaderPopupMsg} <br />
             <p class="heading-text" style="text-align: center; margin:0;"><b>{nextLeadRank}</b></p>
         </h1>
     </div>
@@ -77,7 +102,7 @@
 {#if fellow_popup}
     <div class="tenant-popup-info">
         <h1 class="body-text" style="position: relative; top: {top}; left: {side}">
-            {fHoursRemaining} hours left until: <br />
+            {fellPopupMsg} <br />
             <p class="heading-text" style="text-align: center; margin:0;"><b>{nextFellRank}</b></p>
         </h1>
     </div>
