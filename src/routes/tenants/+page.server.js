@@ -1,6 +1,10 @@
 import { supabase } from '$lib/supabaseClient.js';
 
+// runs when page loads
 export async function load() {
+
+    // Fetch all hours from current term and return to display
+
     const {data: serviceHours, error: serviceError} = await supabase
     .from('hours')
     .select('sHours: servicehours.sum()')
