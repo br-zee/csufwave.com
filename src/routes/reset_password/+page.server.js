@@ -6,7 +6,10 @@ import bcrypt from "bcrypt";
 
 let resetId;
 
+// Runs on page load
 export async function load({ url }) {
+
+    // Retrieve uuid from GET request in url for query
     resetId = url.searchParams.get('id');
     // if (resetId == null) { throw redirect(303, '/') }
 
@@ -16,6 +19,8 @@ export async function load({ url }) {
 }
 
 export const actions = {
+
+    // When user submits password reset form
     password_reset: async ({ request, cookies }) => {
         const formData = await request.formData();
         const pw_first = formData.get('input-new-password');
@@ -36,13 +41,18 @@ export const actions = {
             return fail(400, {do_not_match: true})
         }
 
+        // Salting and hashing password via bcrypt library
         const saltRounds = 10;
         const passHash = bcrypt.hashSync(pw_first, saltRounds);
 
+        // Create new UUID
         const new_id = await createSession(email, pw_first);
         
+        // Update Supabase to reflect password and UUID change
         const { error:passError } = await supabase.from('users').update({ pass: passHash }).eq('uuid', id);
         const { error:uuidError } = await supabase.from('users').update({ uuid: new_id['id']}).eq('email', email);
+
+        // Handle Supabase update errors
         if (passError || uuidError) {
             console.log(passError, uuidError)
             return { passError, uuidError };

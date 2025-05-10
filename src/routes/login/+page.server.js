@@ -76,6 +76,8 @@ export const actions = {
     }
 };
 
+
+// Get user login details for authentication
 async function getSupabaseData(form_user) {
     const { data, error } = await supabase.from('users')
     .select(`
@@ -92,6 +94,7 @@ async function getSupabaseData(form_user) {
     };
 }
 
+// Get user email if exists
 async function findEmail(email) {
     const { data, error } = await supabase.from('users')
     .select(`
@@ -106,6 +109,7 @@ async function findEmail(email) {
     };
 }
 
+// Send reset password request email
 async function sendEmail(email, user, id) {
     try {
 

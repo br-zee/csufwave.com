@@ -1,6 +1,8 @@
 <script>
     // import { navigating } from '$app/stores';
     import Counter from 'svelte-counter';
+
+    // Get returned service hours from server.js
     export let data;
 
     var zoomIn1 = false, zoomIn2 = false, zoomIn3 = false, zoomIn4 = false;

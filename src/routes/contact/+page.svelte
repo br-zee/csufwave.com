@@ -1,4 +1,5 @@
 <script>
+    // Replace emails every term
     const president = 'csuf.wave.president@gmail.com';
     const vps = 'csuf.wave.vps@gmail.com';
     const vpa = 'N/A'

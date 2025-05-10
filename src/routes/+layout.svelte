@@ -9,6 +9,9 @@
     $: 
     if (data['session'] == true) { logged_in = 'Profile'; }
     else { logged_in = 'Login'; }
+
+    const date = new Date();
+    const currentYear = date.getFullYear();
     
 </script>
 
@@ -32,7 +35,7 @@
     </main>
 
     <footer>
-        <p>©2023-2024 WAVE at Cal State Fullerton, All Rights Reserved</p>
+        <p>©2023-{currentYear} WAVE at Cal State Fullerton, All Rights Reserved</p>
     </footer>
 
 </div>

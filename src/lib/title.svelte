@@ -4,6 +4,7 @@
     let gallery, iframe;
     let scroll = 0;
 
+    // Scroll to next image in carousel
     function nextImg() {
         scroll += gallery.offsetWidth;
         if (scroll >= gallery.scrollWidth-(gallery.offsetWidth/2)) { 
@@ -12,11 +13,14 @@
         }
         else { gallery.scrollLeft += gallery.offsetWidth; }
     }
+
+    // Scroll to previous image in carousel
     function prevImg() {
         if (!(scroll - gallery.offsetWidth < 0)) { scroll -= gallery.offsetWidth; }
         gallery.scrollLeft -= gallery.offsetWidth;
     }    
 
+    // When page loads, set the Youtube video height and width depending on the gallery size
     onMount(() => {
         try {
             iframe.width = gallery.offsetWidth;
@@ -31,6 +35,8 @@
 </script>
 
 <div class="box">
+
+    <!-- Carousel -->
     <div class="carousel heading-text">
         <div class="carousel-gallery" bind:this={gallery}>
 
@@ -57,6 +63,8 @@
             <div class="next-arrow-box"></div>
         </button>
     </div>
+
+    
     <div class="bottom-shore"></div>
     <div class="wave1"><img src="/home/carousel/wave_1.png" alt="wave1"></div>
     <div class="wave2"><img src="/home/carousel/wave_2.png" alt="wave2"></div>
