@@ -6,7 +6,12 @@
     <div class="call-to-action">
         <div class="button-box">
             <div class="line"></div>
-            <a href="https://docs.google.com/forms/d/e/1FAIpQLSc8KNgDC4lrGwA5ED6xD20WVReTlItcgf3rJyFRqinWHX-R4A/viewform" target="_blank"><button class="member heading-text">Become a Member</button></a>
+            <a 
+                href="https://docs.google.com/forms/d/e/1FAIpQLSdD0W_rbatHsVf6bmW-1wthX30SHLHVY9mygn5E28yyCWi2wA/viewform" 
+                target="_blank"
+            >
+                <button class="member heading-text">Become a Member</button>
+            </a>
         </div>
         <div class="button-box">
             <a href="/calendar"><button class="heading-text">Event Calendar</button></a>
