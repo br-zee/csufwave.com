@@ -1,12 +1,21 @@
 <script>
-    import { enhance } from '$app/forms';
-
+    // import { enhance } from '$app/forms';
     export let form;
 </script>
 
 
 <div class="box">
-    <form method="POST" action="?/submit_sheet_data" 
+    <form method="POST" action="?/start_new_term">
+        <fieldset>
+            <legend>New Term</legend>
+            <label for="term-name">Term Name</label>
+            <input type="term-name" id='term-name' name="term-name" required>
+            <button type='submit'>Submit</button>
+        </fieldset>
+    </form>
+
+
+    <!-- <form method="POST" action="?/submit_sheet_data" 
     use:enhance={({action}) => {
         return async ({ update }) => {
         update({ reset: false });
@@ -24,8 +33,7 @@
     <form method='POST' action='?/confirm'>
         <button type='submit'>Confirm</button>
     </form>
-    {/if}
-
+    {/if} -->
 </div>
 
 
@@ -37,7 +45,7 @@
         margin: auto;
         gap: 10px;
     }
-    .fail-to-match, .success {
+    /* .fail-to-match, .success {
         text-align: center;
         padding: 5px 10px;
     }
@@ -46,5 +54,5 @@
     }
     .success {
         background: rgb(117, 255, 117);
-    }
+    } */
 </style>

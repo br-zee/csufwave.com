@@ -113,7 +113,7 @@
     }
     .carrd {
         width: 80%;
-        height: 15%;
+        /* height: 15%; */
         background: rgba(225, 217, 188, 0.7);
         border-left: 3px solid rgba(215, 206, 175, 0.7);
         border-right: 3px solid rgba(215, 206, 175, 0.7);

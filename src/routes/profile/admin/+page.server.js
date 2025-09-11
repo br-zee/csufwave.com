@@ -15,12 +15,28 @@ export const actions = {
         if (data.length > 0) { return { sheet_exists: true }; }
         
         if (browser) { 
-            const sheed_id = document.getElementById('sheet_id');
-            console.log(sheet_id);
+            const sheet_id = document.getElementById('sheet_id');
+            // console.log(sheet_id);
          }
 
-        // if (updateSupabase(sheet_idev uid)) { return { sheet_uploaded: true } };
+        // if (updateSupabase(sheet_idev uid)) { return { sheet_uploaded: true } };    
+    },
+
+    start_new_term: async ({ request, cookies }) => {
+        const uid = cookies.get('sessionId');
+        if (isValidUser(uid) == false) { throw redirect(303, '/'); }
+
+        const formData = await request.formData();
+        const termName = formData.get('term-name');
+
+        const { error } = await supabase
+            .from('terms')
+            .insert({
+                name: termName
+            });
         
+        if (error) return { success: false, error };
+        return { success: true };
     }
 }
 

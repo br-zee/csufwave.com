@@ -15,7 +15,11 @@
     }
 
     let rank = 'placeholder';
-    const sHours = data.users[0]['servicehours'], lHours = data.users[0]['leadershiphours'], fHours = data.users[0]['fellowshiphours'];
+    const user = data.user
+    const hours = user?.hours[0];
+    const sHours = hours && hours['servicehours']    || 0;
+    const lHours = hours && hours['leadershiphours'] || 0;
+    const fHours = hours && hours['fellowshiphours'] || 0;
     
     let servIndex = requirements.findIndex((rank) => rank[0] > sHours);
     if (servIndex === -1) {
@@ -30,7 +34,7 @@
     let fellIndex = requirements.findIndex((rank) => rank[2] > fHours);
     if (fellIndex === -1) {
         fellIndex = requirements.length-1;
-        console.log(fellIndex);
+        // console.log(fellIndex);
     }
 
     const sHoursRemaining = (requirements[servIndex][0] - sHours).toFixed(2);
@@ -117,7 +121,7 @@
 <div class="semi-circle" >
     <div class="user-welcome">
         <div class="user-welcome-box">
-            <h1 class="heading-text" style="margin: 0;">Hello, {data.fName.substring(0, 1).toUpperCase() + data.fName.substring(1)}!</h1>
+            <h1 class="heading-text" style="margin: 0;">Hello, {user.fName.substring(0, 1).toUpperCase() + user.fName.substring(1)}!</h1>
             <p class="body-text" style="margin-block: 3px 0;"><b>Here are your hours for this term:</b></p>
             <p class="hover-info body-text" style="margin: 0;">(Hover over each circle for more info)</p>
             <p class="hover-info body-text" style="margin-top: 2px; text-align: center; font-size: 0.7rem;">!= Decimals are currently not displaying correctly =!</p>
@@ -132,7 +136,7 @@
                                             on:mouseleave={()=>{service_popup = !service_popup}}
                                             on:mousemove={ coordinate }>
             <Counter values={hourCounter} duration = "1000" random="false" minspeed = "0" let:counterResult>
-                <h1 class="heading-text">{counterResult.servHours}</h1>
+                <h1 class="heading-text">{counterResult.servHours || 0}</h1>
                 <p class="body-text">Service</p>
             </Counter>     
         </div>
@@ -141,7 +145,7 @@
                                                 on:mouseleave={()=>{leader_popup = !leader_popup}}
                                                 on:mousemove={ coordinate }>
             <Counter values={hourCounter} duration = "1000" random="false" minspeed = "0" let:counterResult>
-                <h1 class="heading-text">{counterResult.leadHours}</h1>
+                <h1 class="heading-text">{counterResult.leadHours || 0}</h1>
                 <p class="body-text">Leadership</p>
             </Counter>
         </div>
@@ -150,7 +154,7 @@
                                                 on:mouseleave={()=>{fellow_popup = !fellow_popup}}
                                                 on:mousemove={ coordinate }>
             <Counter values={hourCounter} duration = "1000" random="false" minspeed = "0" let:counterResult>
-                <h1 class="heading-text">{counterResult.fellHours}</h1>
+                <h1 class="heading-text">{counterResult.fellHours || 0}</h1>
                 <p class="body-text">Fellowship</p>
             </Counter>
         </div>
@@ -163,8 +167,10 @@
 
 <div class="links">
     <a href="profile/options"><button class="body-text">Options</button></a>
-    {#if data.isAdmin}
-    <a href="https://docs.google.com/spreadsheets/d/12wW-iePHHbSqmNNu1c0b2GjHSoaSPkR7eQuRTAuKVX8" target="_blank">
+    {#if user.isAdmin}
+    <a href="profile/admin">
+    <!-- or -->
+    <!-- target="_blank" href="https://docs.google.com/spreadsheets/d/12wW-iePHHbSqmNNu1c0b2GjHSoaSPkR7eQuRTAuKVX8" -->
         <button class="body-text">Admin</button>
     </a>
     {/if}

@@ -6,6 +6,7 @@
 
     // Scroll to next image in carousel
     function nextImg() {
+        console.log(gallery.offsetWidth);
         scroll += gallery.offsetWidth;
         if (scroll >= gallery.scrollWidth-(gallery.offsetWidth/2)) { 
             gallery.scrollLeft -= gallery.scrollWidth;
@@ -22,6 +23,7 @@
 
     // When page loads, set the Youtube video height and width depending on the gallery size
     onMount(() => {
+        gallery = document.querySelector('.carousel-gallery');
         try {
             iframe.width = gallery.offsetWidth;
             iframe.height = gallery.scrollHeight;

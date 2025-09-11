@@ -1,8 +1,5 @@
 <script>
-    // import { navigating } from '$app/stores';
     import Counter from 'svelte-counter';
-
-    // Get returned service hours from server.js
     export let data;
 
     var zoomIn1 = false, zoomIn2 = false, zoomIn3 = false, zoomIn4 = false;
@@ -10,31 +7,13 @@
     var textGrow1 = false, textGrow2 = false, textGrow3 = false, textGrow4 = false;
     var textShrink1 = false, textShrink2 = false, textShrink3 = false, textShrink4 = false;
 
+    const hours = data.totalHours
     export let hourCounter = {
-        'servHours': data['hours']['0']['sHours'],
-        'leadHours': data['hours']['1']['lHours'],
-        'fellHours': data['hours']['2']['fHours'],
+        'servHours': hours.totalservice     || 0,
+        'leadHours': hours.totalleadership  || 0,
+        'fellHours': hours.totalfellowship  || 0,
         'philAmnt': NaN
     }
-
-    // var servHours, leadHours, fellHours, philHours;
-    // var s = 1000, l = 300, f = 300, p = 500;
-
-    // function countHours() {
-    //     servHours = 0, leadHours = 0, fellHours = 0, philHours = 0;
-    //     servHours = setInterval(servCounter);
-    //     leadHours = setInterval(leadCounter); 
-    //     fellHours = setInterval(fellCounter); 
-    //     philHours = setInterval(philCounter); 
-    // }
-    
-    // $: if($navigating) countHours();
-    // function servCounter() { if (servHours < s) {servHours++;} else {clearInterval(servHours);} }
-    // function leadCounter() { if (leadHours < l) {leadHours++;} else {clearInterval(leadHours);} }
-    // function fellCounter() { if (fellHours < f) {fellHours++;} else {clearInterval(fellHours);} }
-    // function philCounter() { if (philHours < p) {philHours++;} else {clearInterval(philHours);} }
-
-
 </script>
 
 
