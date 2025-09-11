@@ -9,6 +9,7 @@
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-auto": "^2.0.0",
+		"@sveltejs/adapter-vercel": "^5.5.2",
 		"@sveltejs/kit": "^1.27.4",
 		"supabase": "^1.172.2",
 		"svelte": "^4.2.7",
