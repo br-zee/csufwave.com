@@ -1,5 +1,5 @@
 import { supabase } from '$lib/supabaseClient.js';
-import { transporter } from '$lib/transporter.js';
+import { transporter } from '$lib/utils/transporter.js';
 import { redirect, fail } from '@sveltejs/kit';
 import bcrypt from 'bcrypt';
 

@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer';
+import { RESEND_PASS } from '$env/static/private'
 
 // export const transporter = nodemailer.createTransport({
 //     host: "smtp.gmail.com",
@@ -19,6 +20,6 @@ export const transporter = nodemailer.createTransport({
     secure: true,
     auth: {
         user: "resend",
-        pass: "re_CVCLm3Ca_KPJWWPMNWotWQ5g3Vr9fHt3z"
+        pass: RESEND_PASS
     },
 });

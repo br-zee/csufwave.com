@@ -1,10 +1,8 @@
 import { supabase } from '$lib/supabaseClient.js';
 import { fail, redirect } from '@sveltejs/kit';
 import { createSession } from '$lib/store/sessionStore.js';
+import { transporter } from '$lib/utils/transporter';
 import bcrypt from 'bcrypt';
-
-// import { transporter } from '$lib/transporter.js';
-import nodemailer from 'nodemailer';
 
 export const actions = {
     login: async ({ request, cookies }) => {
@@ -61,7 +59,7 @@ export const actions = {
         if (email.trim() == '') { return {emailNotFound: true}; }
 
         const data = await findEmail(email);
-        if (await data == false) {
+        if (data == false) {
             // console.log(await findEmail());
             return { emailFailedtoSend: true }
         }
@@ -113,15 +111,15 @@ async function findEmail(email) {
 async function sendEmail(email, user, id) {
     try {
 
-        const transporter = nodemailer.createTransport({
-            host: 'smtp.resend.com',
-            secure: true,
-            port: 465,
-            auth: {
-                user: 'resend',
-                pass: 're_CVCLm3Ca_KPJWWPMNWotWQ5g3Vr9fHt3z',
-            },
-        });
+        // const transporter = nodemailer.createTransport({
+        //     host: 'smtp.resend.com',
+        //     secure: true,
+        //     port: 465,
+        //     auth: {
+        //         user: 'resend',
+        //         pass: 're_CVCLm3Ca_KPJWWPMNWotWQ5g3Vr9fHt3z',
+        //     },
+        // });
 
         // <center> <img src="https://drive.usercontent.google.com/download?id=19eHwLHXMf3fgehPZTQWot_69ORvg4Dum" alt="csuf_wave_logo.png" class="center" style="width: 100px; height: 100px;" /> </center>
         const mailData = 
